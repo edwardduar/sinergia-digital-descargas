@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analizador de Facturas SIAT</title>
-<meta name="claude:search" content="Página de venta de un programa de Windows que descarga y verifica en el SIN las facturas de un libro de compras y marca los errores en un reporte de Excel. Sirve para compras confirmadas y no confirmadas y usa el libro de compras tal como lo baja el SIN. Muestra videos del programa, qué revisa, las hojas del reporte, cómo funciona, dos licencias anuales con precio en bolivianos, preguntas frecuentes, una prueba gratis y contacto por WhatsApp. Diseño azul marino y verde azulado, pensado para el celular. También: landing page, página de producto, software contable.">
+<meta name="claude:search" content="Página de venta de un programa de Windows que descarga y verifica en el SIN las facturas de compras confirmadas y no confirmadas, usando el libro de compras tal como lo baja el SIN. Muestra videos, las alertas que revisa, las hojas del reporte en Excel, licencias anuales en bolivianos, prueba gratis, preguntas frecuentes y contacto por WhatsApp. Diseño azul marino y verde azulado, pensado para el celular. También: landing page, software contable.">
 <meta name="description" content="Programa para Windows que descarga y verifica en el SIN las facturas de tu libro de compras y te entrega un Excel con alertas. Licencia anual desde Bs 700. Prueba gratis con 30 facturas.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Analizador de Facturas SIAT · Sinergia Digital">
@@ -13,154 +13,217 @@
 <meta property="og:url" content="https://edwardduar.github.io/sinergia-digital-descargas/">
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday, sale to accountants: clear, confident, no hype
-   IDEA the Excel result sheet an accountant gets back, every invoice ticked or flagged
-   PICTURE a report card; video frames below: progress 1.000/1.000, rows marked válida / revisar
-   COLOUR navy #0a2350 to teal #007f8c fields from the logo, accent #00c8c0, white
-   TYPE Plus Jakarta Sans 800 + Inter
-   LAYOUT laptop: title and buttons left, report right inside one navy band; phone: title, report, buttons */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08162e);--ink:light-dark(#0c1a33,#e8f1f7);--soft:light-dark(#4a5a70,#a9bccc);--panel:light-dark(#eef7f8,#0e2342);--line:light-dark(#d6e4ea,#1d3657);--navy:#0a2350;--teal:#007f8c;--acc:#00c8c0;--ok:light-dark(#0a8a55,#3fd193);--warn:light-dark(#b86e00,#ffb547);--bad:light-dark(#c62828,#ff7a7a)}
+/* VOICE everyday sale to accountants: confident, clean, trustworthy
+   IDEA the accountant's Excel result sheet: every invoice ticked or flagged, set on the brand's navy-to-teal
+   PICTURE a floating report window with progress, rows and two alert chips over a fine grid
+   COLOUR navy #0a2350, deep #0b3d63, teal #007f8c, accent #00c8c0, white; green only for WhatsApp
+   TYPE Plus Jakarta Sans throughout (one font file family, fast)
+   LAYOUT laptop: hero text left, report right, stat cards overlapping the hero edge; phone: title, report, buttons, floating WhatsApp */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07142a);--ink:light-dark(#0b1a33,#e9f2f8);--soft:light-dark(#506079,#a7bbcc);--panel:light-dark(#f2f8fa,#0d2140);--panel2:light-dark(#e6f3f5,#112a4d);--line:light-dark(#dbe7ed,#1c3558);--navy:#0a2350;--deep:#0b3d63;--teal:#007f8c;--acc:#00c8c0;--tealtxt:light-dark(#00707b,#3fd9d1);--shadow:light-dark(0 1px 2px rgba(10,35,80,.06),0 1px 2px rgba(0,0,0,.4))}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
-h2{font-size:clamp(28px,4vw,40px);text-wrap:balance}
-h3{font-size:19px}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.08;margin:0;font-weight:800}
+h2{font-size:clamp(28px,4vw,42px);text-wrap:balance}
+h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
 p{margin:0}
 a{color:inherit}
+img,svg{max-width:100%}
 .wrap{max-width:1180px;margin:0 auto}
-.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
-.top{background:linear-gradient(160deg,var(--navy) 0%,#0b3d63 55%,var(--teal) 100%);color:#fff}
-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px max(5vw,16px)}
-.brand{display:flex;align-items:center;gap:10px;font:700 17px "Plus Jakarta Sans",sans-serif;text-decoration:none}
-.brand svg{width:40px;height:40px;flex:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border-radius:12px;font:600 16px Inter,sans-serif;text-decoration:none;white-space:nowrap}
+.band{padding-block:clamp(56px,7vw,104px);padding-inline:max(5vw,16px)}
+.head{max-width:680px}
+.head p{color:var(--soft);font-size:18px;margin-top:14px}
+.center{text-align:center;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font:700 16px "Plus Jakarta Sans",sans-serif;text-decoration:none;white-space:nowrap;transition:transform .15s,background .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
 .btn svg{width:20px;height:20px;flex:none}
-.wa{background:#25d366;color:#05301a}
-.wa:hover{background:#1fbd5a}
-.ghost{border:2px solid rgba(255,255,255,.55);color:#fff}
-.ghost:hover{background:rgba(255,255,255,.1)}
-.small{min-height:44px;padding:0 16px;font-size:15px}
-.btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center;padding-top:clamp(16px,3vw,40px)}
-.hero h1{font-size:clamp(34px,5.2vw,54px);text-wrap:balance}
-.lead{font-size:18px;color:#d5e9f0;margin-top:18px;max-width:34em}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;color:#bfe0e8;font-size:15px}
-.facts span{white-space:nowrap}
-.facts b{color:#fff}
-/* report picture */
-.rep{background:#fff;color:#0c1a33;border-radius:16px;box-shadow:0 18px 40px rgba(2,12,30,.35);overflow:hidden}
-.rhead{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#107c41;color:#fff;font-weight:600;font-size:14px}
-.rhead i{width:22px;height:22px;border-radius:4px;background:#fff;color:#107c41;font:800 13px/22px Inter,sans-serif;text-align:center;font-style:normal;flex:none}
-.prog{padding:16px 16px 10px}
-.prog .row1{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.big{font:800 clamp(26px,3.4vw,34px) "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;white-space:nowrap}
-.bar{height:10px;border-radius:6px;background:#e3eef1;margin-top:10px;overflow:hidden}
-.bar div{height:100%;width:100%;background:linear-gradient(90deg,var(--teal),var(--acc));transform-origin:left;animation:fill 2.4s ease-out}
-@keyframes fill{from{transform:scaleX(.04)}to{transform:scaleX(1)}}
-@media(prefers-reduced-motion:reduce){.bar div{animation:none}}
-.tbl{width:100%;border-collapse:collapse;font-size:14px}
-.tbl th{text-align:left;font-weight:600;color:#5a6a80;font-size:13px;padding:8px 16px;border-bottom:1px solid #dfe9ee;background:#f6fafb}
-.tbl td{padding:9px 16px;border-bottom:1px solid #edf3f5;white-space:nowrap}
-.tbl td.n{text-align:right;font-variant-numeric:tabular-nums}
-.st{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13px}
-.st::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
-.ok{color:#0a8a55}.warn{color:#b86e00}.bad{color:#c62828}
-.note{padding:10px 16px;font-size:13px;color:#5a6a80;background:#f6fafb}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wa{background:#25d366;color:#04301a;box-shadow:0 6px 18px rgba(37,211,102,.28)}
+.wa:hover{background:#2be074}
+.ghost{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.4);color:#fff}
+.ghost:hover{background:rgba(255,255,255,.16)}
+.solid{background:var(--navy);color:#fff}
+:root[data-theme=dark] .solid{background:var(--acc);color:#04282c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .solid{background:var(--acc);color:#04282c}}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(10,35,80,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px);max-width:none}
+.nav .in{max-width:1180px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:17px;text-decoration:none;letter-spacing:-.01em}
+.brand svg{width:38px;height:38px;flex:none}
+.links{display:flex;gap:24px;font-size:15px;font-weight:600}
+.links a{text-decoration:none;color:#c9dfe9}
+.links a:hover{color:#fff}
+.nav .btn{min-height:42px;padding:0 16px;font-size:15px;box-shadow:none}
+/* hero */
+.hero{position:relative;background:radial-gradient(120% 90% at 85% 10%,#0f5a7a 0%,transparent 55%),linear-gradient(165deg,var(--navy) 0%,var(--deep) 55%,var(--teal) 100%);color:#fff;overflow:hidden;padding-bottom:clamp(96px,10vw,140px)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#000 0%,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 85%);pointer-events:none}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(32px,5vw,72px);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(0,200,192,.14);border:1px solid rgba(0,200,192,.4);color:#bff4f0;padding:6px 14px;border-radius:30px;font-size:14px;font-weight:600}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(0,200,192,.25)}
+.hero h1{font-size:clamp(36px,5.4vw,60px);margin-top:20px;text-wrap:balance}
+.hero h1 span{color:#7ff0e9}
+.lead{font-size:clamp(17px,1.6vw,19px);color:#d3e8f0;margin-top:20px;max-width:33em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.checks{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;padding:0;list-style:none;font-size:15px;color:#d3e8f0}
+.checks li{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.checks svg{width:18px;height:18px;color:var(--acc);flex:none}
+/* report window */
+.stage{position:relative}
+.rep{position:relative;background:#fff;color:#0b1a33;border-radius:18px;box-shadow:0 30px 60px -20px rgba(1,10,30,.6),0 0 0 1px rgba(255,255,255,.1);overflow:hidden}
+.bar3{display:flex;align-items:center;gap:8px;padding:11px 14px;background:#f3f6f8;border-bottom:1px solid #e3eaef;font-size:13px;font-weight:600;color:#40506a}
+.bar3 b{width:10px;height:10px;border-radius:50%;background:#ff6058}.bar3 b:nth-child(2){background:#ffbd2e}.bar3 b:nth-child(3){background:#28c840;margin-right:8px}
+.xl{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:4px;background:#107c41;color:#fff;font-size:12px;font-weight:800}
+.prog{padding:18px 18px 12px}
+.prog .r{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.big{font-weight:800;font-size:clamp(28px,3.4vw,36px);letter-spacing:-.03em;white-space:nowrap}
+.mut{color:#5a6a80;font-size:14px;white-space:nowrap}
+.track{height:10px;border-radius:6px;background:#e5eff2;margin-top:12px;overflow:hidden}
+.track div{height:100%;background:linear-gradient(90deg,var(--teal),var(--acc));transform-origin:left;animation:fill 2.6s cubic-bezier(.2,.7,.2,1)}
+@keyframes fill{from{transform:scaleX(.03)}to{transform:scaleX(1)}}
 .tscroll{overflow-x:auto}
-/* sections */
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
-.card p{color:var(--soft);margin-top:8px}
-.ico{width:44px;height:44px;border-radius:12px;background:var(--teal);color:#fff;display:grid;place-items:center;margin-bottom:14px}
-.ico svg{width:24px;height:24px}
-.intro{color:var(--soft);font-size:18px;margin-top:12px;max-width:40em}
-.steps{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
-.steps li{counter-increment:s;border-top:3px solid var(--acc);padding-top:14px}
-.steps li::before{content:"Paso " counter(s);display:block;font-weight:600;color:var(--teal);font-size:14px;margin-bottom:6px}
-.steps p{color:var(--soft);margin-top:6px}
-.alt{background:var(--panel)}
-.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px;max-width:820px}
-.price{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:6px}
-.price.main{border:2px solid var(--teal)}
-.amt{font:800 clamp(38px,5vw,48px) "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;white-space:nowrap}
-.amt small{font-size:20px;font-weight:700;margin-right:4px}
-.price ul{margin:10px 0 18px;padding-left:20px;color:var(--soft)}
-.price .btn{margin-top:auto}
-.offer{display:inline-block;margin-top:18px;background:var(--acc);color:#04282c;font-weight:600;padding:8px 14px;border-radius:10px}
-.more{margin-top:16px;color:var(--soft)}
-.demo{background:linear-gradient(160deg,var(--navy),var(--teal));color:#fff}
-.demo .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
-.demo p{color:#d5e9f0;margin-top:12px;font-size:17px}
-.demo .cta{margin-top:0;justify-content:flex-end}
-.dl{background:#fff;color:var(--navy)}
-.dl:hover{background:#e6f7f7}
-.contact{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
-.contact .card b{display:block;font-size:18px;margin-top:4px;overflow-wrap:anywhere}
-.contact .card span{color:var(--soft);font-size:14px}
-footer{padding:26px max(5vw,16px);border-top:1px solid var(--line);color:var(--soft);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-
-.navlinks{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
-.navlinks a{text-decoration:none;color:#d5e9f0}
-.navlinks a:hover{color:#fff}
-.benef{width:calc(100% - 2*max(5vw,16px));margin-inline:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.benef div{padding:22px max(2vw,14px);border-right:1px solid var(--line)}
-.benef div:last-child{border-right:0}
-.benef b{display:block;font:800 22px "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;color:var(--teal)}
-.benef span{color:var(--soft);font-size:15px}
-.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px}
-.vid h3{margin-top:14px}
-.vlink{display:inline-block;margin-top:8px;font-size:14px;color:var(--teal);min-height:24px}
-.vid p{color:var(--soft);margin-top:6px}
-.frame{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,var(--navy),#0b3d63 60%,var(--teal));color:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-weight:600;color:#5a6a80;font-size:12.5px;padding:9px 18px;border-block:1px solid #e3eaef;background:#f8fbfc}
+.tbl td{padding:10px 18px;border-bottom:1px solid #eef3f6;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:12.5px;padding:3px 10px;border-radius:20px}
+.ok{color:#08804f}.st.ok{background:#e3f6ec}
+.bad{color:#c62828}.st.bad{background:#fdeaea}
+.warn{color:#a86400}.st.warn{background:#fff2dc}
+.cap{padding:10px 18px;font-size:12.5px;color:#5a6a80;background:#f8fbfc;border-top:1px solid #e3eaef}
+.chip{position:absolute;display:flex;align-items:center;gap:10px;background:#fff;color:#0b1a33;border-radius:14px;padding:10px 14px;box-shadow:0 18px 36px -12px rgba(1,10,30,.55);font-size:13.5px;font-weight:600;white-space:nowrap}
+.chip em{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;font-weight:800}
+.chip small{display:block;color:#5a6a80;font-weight:500;font-size:12px}
+.c1{left:-26px;bottom:72px}.c1 em{background:#fdeaea;color:#c62828}
+.c2{right:-20px;top:-22px}.c2 em{background:#e0f7f6;color:var(--teal)}
+@media(prefers-reduced-motion:no-preference){.chip{animation:float 6s ease-in-out infinite}.c2{animation-delay:-3s}}
+@keyframes float{50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.track div{animation:none}}
+/* stats */
+.stats{position:relative;z-index:2;margin-top:calc(-1 * clamp(64px,7vw,92px));padding-inline:max(5vw,16px)}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 50px -30px rgba(10,35,80,.45)}
+.sgrid div{padding:24px 22px;border-right:1px solid var(--line)}
+.sgrid div:last-child{border-right:0}
+.sgrid b{display:block;font-size:clamp(22px,2.4vw,28px);font-weight:800;letter-spacing:-.02em;color:var(--tealtxt);line-height:1.15}
+.sgrid span{display:block;color:var(--soft);font-size:15px;margin-top:6px}
+/* videos */
+.dark{background:linear-gradient(180deg,var(--navy),#0a2b5a);color:#fff}
+.dark .head p{color:#c3dbe7}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:40px}
+.vid h3{margin-top:18px}
+.vid p{color:#c3dbe7;margin-top:6px}
+.dur{display:inline-block;margin-left:8px;font-size:13px;font-weight:700;color:#04282c;background:var(--acc);padding:2px 8px;border-radius:8px;vertical-align:3px}
+.frame{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:linear-gradient(150deg,#0e3561,#0b4f6e 60%,var(--teal));box-shadow:0 24px 50px -24px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.1)}
 .frame iframe,.frame video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
 .ph{position:absolute;inset:0;display:grid;grid-template-rows:1fr auto;padding:16px}
-.ph .scr{background:rgba(255,255,255,.96);color:#0c1a33;border-radius:10px;padding:10px 12px;font-size:12.5px;overflow:hidden;align-self:center}
-.ph .ln{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #edf3f5;white-space:nowrap;opacity:0;animation:in .5s ease-out forwards}
+.ph .scr{background:rgba(255,255,255,.97);color:#0b1a33;border-radius:10px;padding:10px 12px;font-size:12.5px;overflow:hidden;align-self:center}
+.ph .ln{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #edf3f5;white-space:nowrap}
 .ph .ln span:first-child{overflow:hidden;text-overflow:ellipsis}
-.ph .ln:nth-child(2){animation-delay:.5s}.ph .ln:nth-child(3){animation-delay:1s}.ph .ln:nth-child(4){animation-delay:1.5s}
-@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.ph .ln{animation:none;opacity:1}}
-.ph .cap{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:#d5e9f0}
-.play{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.ph .pc{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:#d5e9f0}
+.play{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
 .play::before{content:"";border-left:13px solid var(--navy);border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px}
-.two .card ul{margin:12px 0 0;padding-left:20px;color:var(--soft)}
-.two .card li{margin-top:6px}
-.alerts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;margin-top:28px;list-style:none;padding:0}
-.alerts li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
-.alerts li p{grid-column:2;color:var(--soft);font-size:15px}
-.tag{font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:20px;white-space:nowrap}
-.tag.a{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
-.tag.m{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
-.sheets{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(22px,4vw,48px);margin-top:30px;align-items:start}
-.tabs{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
-.tabs div{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
-.tabs div:last-child{border-bottom:0}
-.tabs b{color:#107c41}
-:root[data-theme=dark] .tabs b{color:#3fd193}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tabs b{color:#3fd193}}
-.tabs span{color:var(--soft);font-size:15px}
-.per{color:var(--soft);font-weight:600;font-size:16px}
-.yr{display:inline-block;background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--ink);font-weight:600;font-size:14px;padding:3px 10px;border-radius:20px;align-self:flex-start}
-.faq{max-width:820px;margin-top:24px}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;padding:16px 0;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
-.faq summary::after{content:"+";color:var(--teal);font-size:22px;line-height:1}
+.vlink{display:inline-block;margin-top:10px;font-size:14px;color:#7ff0e9;min-height:24px}
+/* features */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:40px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,32px)}
+.ico{width:48px;height:48px;border-radius:14px;background:linear-gradient(150deg,var(--deep),var(--teal));color:#fff;display:grid;place-items:center;margin-bottom:16px}
+.ico svg{width:24px;height:24px}
+.ticks{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px}
+.ticks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;color:var(--soft)}
+.ticks svg{width:20px;height:20px;color:var(--tealtxt);margin-top:2px}
+/* alerts */
+.agrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:40px}
+.al{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.al .sv{grid-row:span 2;width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+.al .sv svg{width:20px;height:20px}
+.al.a .sv{background:color-mix(in srgb,#e53935 14%,transparent);color:light-dark(#c62828,#ff8a8a)}
+.al.m .sv{background:color-mix(in srgb,#f59e0b 18%,transparent);color:light-dark(#a86400,#ffc061)}
+.al b{font-size:16px}
+.al b small{font-size:12px;font-weight:700;margin-left:8px;padding:2px 8px;border-radius:20px;vertical-align:1px}
+.al.a b small{background:color-mix(in srgb,#e53935 14%,transparent);color:light-dark(#c62828,#ff8a8a)}
+.al.m b small{background:color-mix(in srgb,#f59e0b 18%,transparent);color:light-dark(#a86400,#ffc061)}
+.al p{color:var(--soft);font-size:15px}
+.tint{background:var(--panel)}
+/* excel mock */
+.xgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.xwin{background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 24px 50px -30px rgba(10,35,80,.45)}
+.xtop{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#107c41;color:#fff;font-weight:700;font-size:14px}
+.xrow{display:grid;grid-template-columns:11em minmax(0,1fr);gap:14px;padding:13px 18px;border-bottom:1px solid var(--line)}
+.xrow b{color:light-dark(#107c41,#4fd08f)}
+.xrow span{color:var(--soft);font-size:15px}
+.xtabs{display:flex;gap:2px;overflow-x:auto;padding:8px 10px 0;background:var(--panel2);font-size:12.5px;font-weight:600}
+.xtabs span{padding:6px 12px;border-radius:8px 8px 0 0;color:var(--soft);white-space:nowrap}
+.xtabs span:first-child{background:var(--bg);color:light-dark(#107c41,#4fd08f)}
+.xnote{display:grid;gap:14px;margin-top:24px}
+.xnote p{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;color:var(--soft)}
+.xnote svg{width:20px;height:20px;color:var(--tealtxt);margin-top:3px}
+/* steps */
+.steps{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;counter-reset:s;position:relative}
+.steps::before{content:"";position:absolute;top:23px;left:24px;right:24px;height:2px;background:linear-gradient(90deg,var(--teal),var(--acc));opacity:.35}
+.steps li{counter-increment:s;position:relative}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:linear-gradient(150deg,var(--navy),var(--teal));color:#fff;font-weight:800;font-size:18px;margin-bottom:18px;box-shadow:0 0 0 6px var(--bg)}
+.steps p{color:var(--soft);margin-top:8px}
+/* prices */
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:44px auto 0;max-width:880px;align-items:stretch}
+.price{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:clamp(26px,3vw,36px);display:flex;flex-direction:column;box-shadow:0 20px 40px -30px rgba(10,35,80,.4)}
+.price.hi{background:linear-gradient(165deg,var(--navy),var(--deep) 60%,var(--teal));color:#fff;border-color:transparent;box-shadow:0 30px 60px -28px rgba(10,35,80,.7)}
+.flag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--acc);color:#04282c;font-size:13px;font-weight:800;padding:6px 14px;border-radius:20px;white-space:nowrap}
+.price h3{font-size:20px}
+.pc{color:var(--soft);font-size:15px;margin-top:4px}
+.hi .pc{color:#c3dbe7}
+.amt{display:flex;align-items:baseline;gap:6px;margin-top:20px;white-space:nowrap}
+.amt small{font-size:22px;font-weight:700}
+.amt strong{font-size:clamp(44px,5.4vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.amt span{color:var(--soft);font-weight:600}
+.hi .amt span{color:#c3dbe7}
+.per{font-size:14px;font-weight:600;color:var(--tealtxt);margin-top:8px}
+.hi .per{color:#7ff0e9}
+.price .ticks{margin:22px 0 26px}
+.hi .ticks li{color:#dcecf3}
+.hi .ticks svg{color:var(--acc)}
+.price .btn{margin-top:auto;width:100%}
+.offer{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;margin-top:30px;text-align:center}
+.offer b{display:inline-flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--acc) 20%,transparent);color:var(--ink);padding:8px 16px;border-radius:12px}
+.offer span{color:var(--soft);align-self:center}
+/* demo */
+.demo{background:radial-gradient(90% 120% at 100% 0%,#0f5a7a,transparent 60%),linear-gradient(160deg,var(--navy),var(--teal));color:#fff;border-radius:26px;padding:clamp(30px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center}
+.demo p{color:#d3e8f0;margin-top:14px;font-size:17px}
+.demo .side{display:grid;gap:12px;justify-items:start}
+.demo small{color:#c3dbe7;font-size:14px}
+.dl{background:#fff;color:var(--navy)}
+.dl:hover{background:#e6f7f7}
+/* faq */
+.faq{max-width:820px;margin:36px auto 0}
+.faq details{background:var(--bg);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;padding:0 20px}
+.faq summary{cursor:pointer;padding:18px 0;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--panel2);color:var(--tealtxt);font-size:20px;line-height:1}
 .faq details[open] summary::after{content:"−"}
-.faq p{color:var(--soft);padding-bottom:16px}
-@media(max-width:900px){.benef{grid-template-columns:repeat(2,minmax(0,1fr))}.benef div:nth-child(2){border-right:0}.benef div:nth-child(-n+2){border-bottom:1px solid var(--line)}.sheets{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.vids,.two,.alerts{grid-template-columns:minmax(0,1fr)}.navlinks{display:none}}
-@media(max-width:600px){.tabs div{grid-template-columns:minmax(0,1fr);gap:2px}}
-@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.contact{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.hero,.demo .wrap{grid-template-columns:minmax(0,1fr)}.demo .cta{justify-content:flex-start}}
-@media(max-width:600px){.navwa span{display:none}.navwa{padding:0 14px}.prices,.steps,.contact{grid-template-columns:minmax(0,1fr)}.cta .btn{flex:1 1 100%}.tbl td,.tbl th{padding-inline:10px}.hide-s{display:none}}
+.faq p{color:var(--soft);padding-bottom:18px}
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.ct{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;text-decoration:none}
+.ct .ico{width:42px;height:42px;margin:0;flex:none;border-radius:12px}
+.ct .ico svg{width:21px;height:21px}
+.ct span{display:block;color:var(--soft);font-size:14px}
+.ct b{display:block;font-size:16.5px;margin-top:2px;overflow-wrap:anywhere}
+a.ct:hover{border-color:var(--teal)}
+footer{background:var(--navy);color:#b9d1de;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+footer .brand{font-size:15px}
+footer .brand svg{width:30px;height:30px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;color:#04301a;display:none;place-items:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.45)}
+.fab svg{width:30px;height:30px}
+@media(max-width:980px){.links{display:none}.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sgrid div:nth-child(2){border-right:0}.sgrid div:nth-child(-n+2){border-bottom:1px solid var(--line)}.contact{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before{display:none}}
+@media(max-width:820px){.hgrid,.xgrid,.demo{grid-template-columns:minmax(0,1fr)}.vids,.two,.agrid{grid-template-columns:minmax(0,1fr)}.c1{left:8px;bottom:-22px}.c2{right:8px}.stage{margin-bottom:22px}}
+@media(max-width:600px){.nav .btn span{display:none}.nav .btn{padding:0 13px}.cta .btn{flex:1 1 100%}.prices,.steps,.contact{grid-template-columns:minmax(0,1fr)}.tbl td,.tbl th{padding-inline:12px}.hide-s{display:none}.xrow{grid-template-columns:minmax(0,1fr);gap:2px}.fab{display:grid}.price.hi{order:-1}.flag{left:26px;transform:none}.sgrid div{padding:18px 16px}.chip{font-size:12.5px;padding:8px 11px}.chip em{width:26px;height:26px}}
 </style>
 </head>
 <body>
@@ -169,45 +232,50 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
     <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2350"/><stop offset="1" stop-color="#008f9a"/></linearGradient>
     <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
     <symbol id="dl" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></symbol>
+    <symbol id="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".16"/><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m7.5 12.3 3 3 6-6.3"/></symbol>
+    <symbol id="tri" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></symbol>
+    <symbol id="inf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></g></symbol>
   </defs>
 </svg>
 
-<header class="top">
-  <nav class="wrap">
-    <a class="brand" href="#inicio" aria-label="Sinergia Digital">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="url(#lg)" stroke="rgba(255,255,255,.35)"/><text x="32" y="38" text-anchor="middle" font-family="Plus Jakarta Sans,Inter,sans-serif" font-weight="800" font-size="25" fill="#fff">SD</text><rect x="21" y="45" width="22" height="3" rx="1.5" fill="#00c8c0"/></svg>
+<header class="nav">
+  <div class="wrap"><div class="in">
+    <a class="brand" href="#inicio" aria-label="Sinergia Digital, inicio">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="url(#lg)" stroke="rgba(255,255,255,.3)"/><text x="32" y="38" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="25" fill="#fff">SD</text><rect x="21" y="45" width="22" height="3" rx="1.5" fill="#00c8c0"/></svg>
       Sinergia Digital
     </a>
-    <div class="navlinks"><a href="#video">Video</a><a href="#revisa">Qué revisa</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a></div>
-    <a class="btn wa small navwa" href="https://wa.me/59171610578?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Analizador%20de%20Facturas%20SIAT" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span>716 105 78</span></a>
-  </nav>
+    <nav class="links" aria-label="Secciones"><a href="#video">Video</a><a href="#revisa">Qué revisa</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a></nav>
+    <a class="btn wa" href="https://wa.me/59171610578?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Analizador%20de%20Facturas%20SIAT" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span>716 105 78</span></a>
+  </div></div>
+</header>
 
-  <section class="band" id="inicio" style="padding-top:8px">
-    <div class="wrap hero">
-      <div>
-        <h1>Verifica tu libro de compras en el SIN en menos de un minuto</h1>
-        <p class="lead">El Analizador de Facturas SIAT descarga el PDF de cada factura desde el SIN, la verifica y te entrega un Excel con lo que está bien, lo que no cuadra y qué hacer.</p>
-        <div class="cta">
-          <a class="btn wa" href="https://wa.me/59171610578?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Analizador%20de%20Facturas%20SIAT" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Escríbenos por WhatsApp</a>
-          <a class="btn ghost" href="#video">Ver cómo funciona</a>
-        </div>
-        <div class="facts">
-          <span><b>Bs 700 por año</b> con 2 computadoras</span>
-          <span>Compras <b>confirmadas y no confirmadas</b></span>
-          <span>Prueba gratis con <b>30 facturas</b></span>
-          <span>Para <b>Windows</b></span>
-        </div>
+<section class="hero band" id="inicio">
+  <div class="wrap hgrid">
+    <div>
+      <span class="pill"><i></i>Para contadores en Bolivia</span>
+      <h1>Verifica tu libro de compras en el SIN <span>en menos de un minuto</span></h1>
+      <p class="lead">El Analizador de Facturas SIAT descarga el PDF de cada factura desde el SIN, la verifica y te entrega un Excel con lo que está bien, lo que no cuadra y qué hacer.</p>
+      <div class="cta">
+        <a class="btn wa" href="https://wa.me/59171610578?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Analizador%20de%20Facturas%20SIAT" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Escríbenos por WhatsApp</a>
+        <a class="btn ghost" href="#video">Ver cómo funciona</a>
       </div>
+      <ul class="checks">
+        <li><svg><use href="#ck"/></svg>Compras confirmadas y no confirmadas</li>
+        <li><svg><use href="#ck"/></svg>Prueba gratis con 30 facturas</li>
+        <li><svg><use href="#ck"/></svg>Desde Bs 700 por año</li>
+      </ul>
+    </div>
 
+    <div class="stage">
       <figure class="rep" style="margin:0" aria-label="Ejemplo del reporte de resultados">
-        <div class="rhead"><i>X</i>Resultado · Libro de compras marzo</div>
+        <div class="bar3"><b></b><b></b><b></b><span class="xl">X</span>Resultado · Libro de compras marzo</div>
         <div class="prog">
-          <div class="row1"><span class="big">1.000 / 1.000</span><span style="color:#5a6a80;font-size:14px;white-space:nowrap">verificadas en 41 s</span></div>
-          <div class="bar"><div></div></div>
+          <div class="r"><span class="big">1.000 / 1.000</span><span class="mut">verificadas en 41 s</span></div>
+          <div class="track"><div></div></div>
         </div>
         <div class="tscroll">
           <table class="tbl">
-            <thead><tr><th>Factura</th><th class="hide-s">NIT emisor</th><th style="text-align:right">Total Bs</th><th>Estado</th></tr></thead>
+            <thead><tr><th>Factura</th><th class="hide-s">NIT emisor</th><th class="n">Total Bs</th><th>Estado</th></tr></thead>
             <tbody>
               <tr><td>N° 101</td><td class="hide-s">1000000011</td><td class="n">1.240,00</td><td><span class="st ok">Válida</span></td></tr>
               <tr><td>N° 102</td><td class="hide-s">1000000022</td><td class="n">86,50</td><td><span class="st ok">Válida</span></td></tr>
@@ -217,24 +285,30 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
             </tbody>
           </table>
         </div>
-        <figcaption class="note">Ejemplo ilustrativo. El tiempo es de una prueba real con 1.000 facturas.</figcaption>
+        <figcaption class="cap">Ejemplo ilustrativo con datos ficticios. El tiempo es de una prueba real con 1.000 facturas.</figcaption>
       </figure>
+      <div class="chip c1" aria-hidden="true"><em>!</em><span>Total no coincide<small>Diferencia en Bs y qué hacer</small></span></div>
+      <div class="chip c2" aria-hidden="true"><em>✓</em><span>PDF descargados<small>ordenados por fecha</small></span></div>
     </div>
-  </section>
-</header>
+  </div>
+</section>
 
-<main>
-  <section class="benef wrap" aria-label="Beneficios">
+<div class="stats">
+  <div class="wrap sgrid">
     <div><b>1.000 facturas</b><span>verificadas en 41 segundos en nuestra prueba</span></div>
     <div><b>PDF de cada factura</b><span>descargados del SIN y ordenados por fecha</span></div>
     <div><b>Alertas con qué hacer</b><span>antes de presentar tu declaración</span></div>
     <div><b>Sin preparar nada</b><span>usas el libro de compras tal como lo baja el SIN</span></div>
-  </section>
+  </div>
+</div>
 
-  <section class="band" id="video">
-    <div class="wrap">
-      <h2>Míralo funcionar</h2>
-      <p class="intro">Dos videos cortos: cómo descarga tus facturas y cómo las analiza.</p>
+<main>
+  <section class="band" id="video" style="padding-bottom:0">
+    <div class="wrap dark" style="border-radius:26px;padding:clamp(28px,5vw,56px)">
+      <div class="head">
+        <h2>Míralo funcionar</h2>
+        <p>Dos videos cortos: cómo descarga tus facturas y cómo las analiza.</p>
+      </div>
       <div class="vids">
         <div class="vid">
           <div class="frame" data-video="descarga">
@@ -243,12 +317,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
                 <div class="ln"><span>2026-03-02_1000000011_101.pdf</span><span class="ok">Descargada</span></div>
                 <div class="ln"><span>2026-03-04_1000000022_102.pdf</span><span class="ok">Descargada</span></div>
                 <div class="ln"><span>2026-03-09_1000000033_103.pdf</span><span class="ok">Descargada</span></div>
-                <div class="ln"><span>2026-03-15_1000000044_104.pdf</span><span class="ok">Descargada</span></div>
               </div>
-              <div class="cap"><span class="play" aria-hidden="true"></span>Video de la descarga de facturas (1:38)</div>
+              <div class="pc"><span class="play" aria-hidden="true"></span>Video de la descarga de facturas</div>
             </div>
           </div>
-          <h3>Descarga de facturas · 1:38</h3>
+          <h3>Descarga de facturas<span class="dur">1:38</span></h3>
           <p>Abres tu libro de compras y el programa baja del SIN el PDF de cada factura, con nombre por fecha, NIT y número.</p>
         </div>
         <div class="vid">
@@ -258,81 +331,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
                 <div class="ln"><span>Facturas verificadas en el SIN</span><b>1.000</b></div>
                 <div class="ln"><span>Alertas de gravedad alta</span><span class="bad">1</span></div>
                 <div class="ln"><span>Alertas de gravedad media</span><span class="warn">48</span></div>
-                <div class="ln"><span>Reporte guardado en Excel</span><span class="ok">Listo</span></div>
               </div>
-              <div class="cap"><span class="play" aria-hidden="true"></span>Video del análisis de facturas (1:50)</div>
+              <div class="pc"><span class="play" aria-hidden="true"></span>Video del análisis de facturas</div>
             </div>
           </div>
-          <h3>Análisis de facturas · 1:50</h3>
+          <h3>Análisis de facturas<span class="dur">1:50</span></h3>
           <p>Compara cada factura del libro con lo que dice el SIN y arma el reporte con las alertas primero.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band alt">
-    <div class="wrap">
-      <h2>Dos trabajos en un solo programa</h2>
-      <div class="two">
-        <div class="card">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg></div>
-          <h3>Descarga</h3>
-          <ul>
-            <li>Baja el PDF de cada factura digital directamente del SIN.</li>
-            <li>Los guarda en una carpeta con nombre por fecha, NIT y número, así quedan ordenados.</li>
-            <li>Formato media página o rollo, como prefieras.</li>
-            <li>Al final vuelve a intentar las que faltaron y te dice cuáles no se pudieron bajar y por qué.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-          <h3>Análisis</h3>
-          <ul>
-            <li>Sirve para compras confirmadas y no confirmadas.</li>
-            <li>Verifica en el SIN que cada factura esté válida.</li>
-            <li>Compara total, fecha, NIT del comprador y crédito fiscal con tu libro.</li>
-            <li>Separa las facturas manuales o de contingencia, que no tienen versión digital.</li>
-            <li>Si lo detienes, continúa donde se quedó la próxima vez.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="revisa">
-    <div class="wrap">
-      <h2>Lo que revisa en cada factura</h2>
-      <p class="intro">Cada alerta indica su gravedad, la fila de tu libro y el detalle para corregirla.</p>
-      <ul class="alerts">
-        <li><span class="tag a">Alta</span><b>Factura anulada en el SIN</b><p>En tu libro figura, pero en el SIN ya no está válida.</p></li>
-        <li><span class="tag a">Alta</span><b>Total diferente</b><p>El importe del libro no coincide con el del SIN.</p></li>
-        <li><span class="tag a">Alta</span><b>Emitida a otro NIT</b><p>La factura está a nombre de otro comprador.</p></li>
-        <li><span class="tag a">Alta</span><b>Factura repetida</b><p>La misma factura aparece más de una vez en el libro.</p></li>
-        <li><span class="tag a">Alta</span><b>Base mayor que el total</b><p>La base para crédito fiscal supera el importe de la factura.</p></li>
-        <li><span class="tag a">Alta</span><b>Factura manual o de contingencia</b><p>No tiene versión digital: conviene exigir y archivar el original.</p></li>
-        <li><span class="tag m">Media</span><b>Fecha diferente</b><p>La fecha del libro no coincide con la del SIN.</p></li>
-        <li><span class="tag m">Media</span><b>Crédito fiscal distinto al 13%</b><p>El crédito fiscal no corresponde al 13% de la base.</p></li>
-        <li><span class="tag m">Media</span><b>Bancarización</b><p>Facturas de Bs 50.000 o más: revisar que el pago esté bancarizado.</p></li>
-        <li><span class="tag m">Media</span><b>Original fuera del libro</b><p>Si cargas tus PDF originales, avisa cuáles no figuran en el libro del mes.</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="band alt">
-    <div class="wrap">
-      <h2>Un reporte en Excel pensado para contadores</h2>
-      <div class="sheets">
-        <div>
-          <p class="intro" style="margin-top:0">Las alertas van primero, con la diferencia en bolivianos y qué hacer con cada una. Solo aparecen las hojas que tienen datos, así no pierdes tiempo en pestañas vacías.</p>
-          <p class="intro">El detalle de productos de cada factura es opcional: lo activas solo cuando lo necesitas.</p>
-        </div>
-        <div class="tabs" aria-label="Hojas del reporte">
-          <div><b>Alertas</b><span>Lo que hay que corregir, de lo más grave a lo menos grave.</span></div>
-          <div><b>Facturas</b><span>Cada factura del libro con su estado en el SIN.</span></div>
-          <div><b>Energía y agua</b><span>Los datos clave de esas facturas, aparte.</span></div>
-          <div><b>Combustible</b><span>Estación, placa, producto y cantidad.</span></div>
-          <div><b>Pasajes</b><span>Aerolínea, pasajero y la parte no sujeta a crédito fiscal.</span></div>
-          <div><b>PDF no descargados</b><span>Qué factura no se pudo bajar y el motivo.</span></div>
         </div>
       </div>
     </div>
@@ -340,7 +344,83 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
   <section class="band">
     <div class="wrap">
-      <h2>Cómo funciona</h2>
+      <div class="head">
+        <h2>Dos trabajos en un solo programa</h2>
+        <p>Lo que antes hacías factura por factura en el portal del SIN, ahora lo hace el programa por ti.</p>
+      </div>
+      <div class="two">
+        <div class="card">
+          <div class="ico"><svg><use href="#dl"/></svg></div>
+          <h3>Descarga</h3>
+          <ul class="ticks">
+            <li><svg><use href="#ck"/></svg>Baja el PDF de cada factura digital directamente del SIN.</li>
+            <li><svg><use href="#ck"/></svg>Los guarda con nombre por fecha, NIT y número, así quedan ordenados.</li>
+            <li><svg><use href="#ck"/></svg>Formato media página o rollo, como prefieras.</li>
+            <li><svg><use href="#ck"/></svg>Al final vuelve a intentar las que faltaron y te dice cuáles no se pudieron bajar y por qué.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11l2 2 4-4"/></svg></div>
+          <h3>Análisis</h3>
+          <ul class="ticks">
+            <li><svg><use href="#ck"/></svg>Sirve para compras confirmadas y no confirmadas.</li>
+            <li><svg><use href="#ck"/></svg>Verifica en el SIN que cada factura esté válida.</li>
+            <li><svg><use href="#ck"/></svg>Compara total, fecha, NIT del comprador y crédito fiscal con tu libro.</li>
+            <li><svg><use href="#ck"/></svg>Separa las facturas manuales o de contingencia, que no tienen versión digital.</li>
+            <li><svg><use href="#ck"/></svg>Si lo detienes, continúa donde se quedó la próxima vez.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint" id="revisa">
+    <div class="wrap">
+      <div class="head">
+        <h2>Lo que revisa en cada factura</h2>
+        <p>Cada alerta indica su gravedad, la fila de tu libro y el detalle para corregirla.</p>
+      </div>
+      <div class="agrid">
+        <div class="al a"><span class="sv"><svg><use href="#tri"/></svg></span><b>Factura anulada en el SIN<small>Alta</small></b><p>En tu libro figura, pero en el SIN ya no está válida.</p></div>
+        <div class="al a"><span class="sv"><svg><use href="#tri"/></svg></span><b>Total diferente<small>Alta</small></b><p>El importe del libro no coincide con el del SIN.</p></div>
+        <div class="al a"><span class="sv"><svg><use href="#tri"/></svg></span><b>Emitida a otro NIT<small>Alta</small></b><p>La factura está a nombre de otro comprador.</p></div>
+        <div class="al a"><span class="sv"><svg><use href="#tri"/></svg></span><b>Factura repetida<small>Alta</small></b><p>La misma factura aparece más de una vez en el libro.</p></div>
+        <div class="al a"><span class="sv"><svg><use href="#tri"/></svg></span><b>Base mayor que el total<small>Alta</small></b><p>La base para crédito fiscal supera el importe de la factura.</p></div>
+        <div class="al a"><span class="sv"><svg><use href="#tri"/></svg></span><b>Manual o de contingencia<small>Alta</small></b><p>No tiene versión digital: conviene exigir y archivar el original.</p></div>
+        <div class="al m"><span class="sv"><svg><use href="#inf"/></svg></span><b>Fecha diferente<small>Media</small></b><p>La fecha del libro no coincide con la del SIN.</p></div>
+        <div class="al m"><span class="sv"><svg><use href="#inf"/></svg></span><b>Crédito fiscal distinto al 13%<small>Media</small></b><p>El crédito fiscal no corresponde al 13% de la base.</p></div>
+        <div class="al m"><span class="sv"><svg><use href="#inf"/></svg></span><b>Bancarización<small>Media</small></b><p>Facturas de Bs 50.000 o más: revisar que el pago esté bancarizado.</p></div>
+        <div class="al m"><span class="sv"><svg><use href="#inf"/></svg></span><b>Original fuera del libro<small>Media</small></b><p>Si cargas tus PDF originales, avisa cuáles no figuran en el libro del mes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap xgrid">
+      <div>
+        <h2>Un reporte en Excel pensado para contadores</h2>
+        <div class="xnote">
+          <p><svg><use href="#ck"/></svg>Las alertas van primero, con la diferencia en bolivianos y qué hacer con cada una.</p>
+          <p><svg><use href="#ck"/></svg>Solo aparecen las hojas que tienen datos, así no pierdes tiempo en pestañas vacías.</p>
+          <p><svg><use href="#ck"/></svg>El detalle de productos de cada factura es opcional: lo activas solo cuando lo necesitas.</p>
+        </div>
+      </div>
+      <div class="xwin" aria-label="Hojas del reporte">
+        <div class="xtop"><span class="xl" style="background:#fff;color:#107c41">X</span>RESULTADO.xlsx</div>
+        <div class="xrow"><b>Alertas</b><span>Lo que hay que corregir, de lo más grave a lo menos grave.</span></div>
+        <div class="xrow"><b>Facturas</b><span>Cada factura del libro con su estado en el SIN.</span></div>
+        <div class="xrow"><b>Energía y agua</b><span>Los datos clave de esas facturas, aparte.</span></div>
+        <div class="xrow"><b>Combustible</b><span>Estación, placa, producto y cantidad.</span></div>
+        <div class="xrow"><b>Pasajes</b><span>Aerolínea, pasajero y la parte no sujeta a crédito fiscal.</span></div>
+        <div class="xrow" style="border-bottom:0"><b>PDF no descargados</b><span>Qué factura no se pudo bajar y el motivo.</span></div>
+        <div class="xtabs" aria-hidden="true"><span>Alertas</span><span>Facturas</span><span>Energía y agua</span><span>Combustible</span><span>Pasajes</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="wrap">
+      <div class="head"><h2>Cómo funciona</h2><p>Cuatro pasos, sin preparar archivos.</p></div>
       <ol class="steps">
         <li><h3>Instala el programa</h3><p>Descarga el instalador y ábrelo en tu computadora con Windows.</p></li>
         <li><h3>Baja tu libro de compras del SIN</h3><p>Descárgalo de Impuestos como siempre y descomprime el archivo.</p></li>
@@ -350,46 +430,59 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
     </div>
   </section>
 
-  <section class="band alt" id="precios">
+  <section class="band" id="precios">
     <div class="wrap">
-      <h2>Precios</h2>
-      <p class="intro">Licencia anual. Elige según cuántas computadoras de tu oficina lo van a usar.</p>
+      <div class="head center"><h2>Precios</h2><p>Licencia anual. Elige según cuántas computadoras de tu oficina lo van a usar.</p></div>
       <div class="prices">
         <div class="price">
           <h3>2 computadoras</h3>
-          <div class="amt"><small>Bs</small>700 <span class="per">por año</span></div>
-          <span class="yr">Licencia válida por 1 año</span>
-          <ul><li>Para usar en 2 computadoras</li><li>Descarga y análisis de facturas</li><li>Soporte por WhatsApp y correo</li></ul>
-          <a class="btn wa" href="https://wa.me/59171610578?text=Hola%2C%20quiero%20la%20licencia%20anual%20de%202%20computadoras%20del%20Analizador%20de%20Facturas%20SIAT" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Quiero esta licencia</a>
+          <p class="pc">Para un contador o una oficina pequeña</p>
+          <div class="amt"><small>Bs</small><strong>700</strong><span>/ año</span></div>
+          <p class="per">Licencia válida por 1 año · Bs 350 por computadora</p>
+          <ul class="ticks">
+            <li><svg><use href="#ck"/></svg>Para usar en 2 computadoras</li>
+            <li><svg><use href="#ck"/></svg>Descarga y análisis de facturas</li>
+            <li><svg><use href="#ck"/></svg>Soporte por WhatsApp y correo</li>
+          </ul>
+          <a class="btn solid" href="https://wa.me/59171610578?text=Hola%2C%20quiero%20la%20licencia%20anual%20de%202%20computadoras%20del%20Analizador%20de%20Facturas%20SIAT" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Quiero esta licencia</a>
         </div>
-        <div class="price main">
+        <div class="price hi">
+          <span class="flag">Mejor precio por computadora</span>
           <h3>4 computadoras</h3>
-          <div class="amt"><small>Bs</small>1.200 <span class="per">por año</span></div>
-          <span class="yr">Licencia válida por 1 año</span>
-          <ul><li>Para usar en 4 computadoras</li><li>Descarga y análisis de facturas</li><li>Soporte por WhatsApp y correo</li></ul>
+          <p class="pc">Para un equipo de contadores</p>
+          <div class="amt"><small>Bs</small><strong>1.200</strong><span>/ año</span></div>
+          <p class="per">Licencia válida por 1 año · Bs 300 por computadora</p>
+          <ul class="ticks">
+            <li><svg><use href="#ck"/></svg>Para usar en 4 computadoras</li>
+            <li><svg><use href="#ck"/></svg>Descarga y análisis de facturas</li>
+            <li><svg><use href="#ck"/></svg>Soporte por WhatsApp y correo</li>
+          </ul>
           <a class="btn wa" href="https://wa.me/59171610578?text=Hola%2C%20quiero%20la%20licencia%20anual%20de%204%20computadoras%20del%20Analizador%20de%20Facturas%20SIAT" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Quiero esta licencia</a>
         </div>
       </div>
-      <p class="offer">Descuento para los primeros 10 compradores</p>
-      <p class="more">¿Más de 4 computadoras? Escríbenos y armamos un precio para tu oficina.</p>
+      <div class="offer">
+        <b>Descuento para los primeros 10 compradores</b>
+        <span>¿Más de 4 computadoras? Escríbenos y armamos un precio para tu oficina.</span>
+      </div>
     </div>
   </section>
 
-  <section class="band demo" id="prueba">
-    <div class="wrap">
+  <section class="band" id="prueba" style="padding-top:0">
+    <div class="wrap demo">
       <div>
         <h2>Pruébalo gratis antes de comprar</h2>
-        <p>El modo de prueba verifica hasta 30 facturas, para que veas el reporte con tus propios datos. El mismo instalador sirve después para activar tu licencia. Después de la compra no hay devoluciones, por eso te recomendamos probarlo primero.</p>
+        <p>El modo de prueba verifica hasta 30 facturas, para que veas el reporte con tus propios datos. El mismo instalador sirve después para activar tu licencia.</p>
       </div>
-      <div class="cta">
+      <div class="side">
         <a class="btn dl" href="https://github.com/edwardduar/sinergia-digital-descargas/releases/download/v0.9.4/Instalar_AnalizadorFacturasSIAT_0.9.4.exe" rel="noopener"><svg><use href="#dl"/></svg>Descargar para Windows</a>
+        <small>Versión 0.9.4. Después de la compra no hay devoluciones, por eso te recomendamos probarlo primero.</small>
       </div>
     </div>
   </section>
 
-  <section class="band" id="preguntas">
+  <section class="band tint" id="preguntas">
     <div class="wrap">
-      <h2>Preguntas frecuentes</h2>
+      <div class="head center"><h2>Preguntas frecuentes</h2></div>
       <div class="faq">
         <details><summary>¿Cuánto dura la licencia?</summary><p>Un año desde que la activas. La de 2 computadoras cuesta Bs 700 y la de 4 computadoras Bs 1.200.</p></details>
         <details><summary>¿Sirve para compras confirmadas y no confirmadas?</summary><p>Sí, analiza las dos.</p></details>
@@ -403,28 +496,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
     </div>
   </section>
 
-  <section class="band alt" id="contacto">
+  <section class="band" id="contacto">
     <div class="wrap">
-      <h2>Hablemos</h2>
-      <p class="intro">Te ayudamos a instalarlo y resolvemos tus dudas.</p>
+      <div class="head"><h2>Hablemos</h2><p>Te ayudamos a instalarlo y resolvemos tus dudas.</p></div>
       <div class="contact">
-        <a class="card" style="text-decoration:none" href="https://wa.me/59171610578?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Analizador%20de%20Facturas%20SIAT" target="_blank" rel="noopener"><span>WhatsApp</span><b>716 105 78</b></a>
-        <div class="card"><span>Correo</span><b>sinergiadigital.soporte@gmail.com</b></div>
-        <div class="card"><span>Horario</span><b>Lunes a viernes, 9:00 a 18:00</b></div>
-        <div class="card"><span>Ciudad</span><b>Santa Cruz de la Sierra</b></div>
+        <a class="ct" href="https://wa.me/59171610578?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Analizador%20de%20Facturas%20SIAT" target="_blank" rel="noopener"><span class="ico" style="background:#25d366;color:#04301a"><svg><use href="#wa"/></svg></span><span><span>WhatsApp</span><b>716 105 78</b></span></a>
+        <div class="ct"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><span>Correo</span><b>sinergiadigital.soporte@gmail.com</b></span></div>
+        <div class="ct"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><span>Horario</span><b>Lunes a viernes, 9:00 a 18:00</b></span></div>
+        <div class="ct"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></span><span><span>Ciudad</span><b>Santa Cruz de la Sierra</b></span></div>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap"><span>© 2026 Sinergia Digital</span><span>Analizador de Facturas SIAT, versión 0.9.4</span></div>
+  <div class="wrap">
+    <span class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="url(#lg)" stroke="rgba(255,255,255,.3)"/><text x="32" y="38" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="25" fill="#fff">SD</text><rect x="21" y="45" width="22" height="3" rx="1.5" fill="#00c8c0"/></svg>Sinergia Digital</span>
+    <span>© 2026 Sinergia Digital · Analizador de Facturas SIAT, versión 0.9.4</span>
+  </div>
 </footer>
+
+<a class="fab" href="https://wa.me/59171610578?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Analizador%20de%20Facturas%20SIAT" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al 716 105 78"><svg><use href="#wa"/></svg></a>
 
 <script>
 {
-  /* Para poner los videos: pega aquí el enlace de YouTube o el nombre del archivo .mp4
-     (por ejemplo "descarga.mp4" en la misma carpeta que esta página). */
+  /* Videos: enlace de YouTube o archivo .mp4 */
   const VIDEOS = {
     descarga: "videos/descarga.mp4",
     analisis: "videos/analisis.mp4"
