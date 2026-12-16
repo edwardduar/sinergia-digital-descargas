@@ -127,20 +127,20 @@ img,svg{max-width:100%}
 @keyframes fill{from{transform:scaleX(.03)}}
 @keyframes tick{from{opacity:0;transform:translateY(6px)}}
 @media(prefers-reduced-motion:reduce){@keyframes rise{from{opacity:0}}}
-/* problema: se tachan */
+/* problema: el aviso se vuelve visto bueno */
 .pains{list-style:none;padding:0;margin:36px auto 0;max-width:760px;border-top:1px solid var(--line)}
-.pains li{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;align-items:center;padding:20px 4px;border-bottom:1px solid var(--line);font-size:clamp(17px,1.8vw,20px);font-weight:600;transition:color .4s ease}
-.pains svg{width:24px;height:24px;color:var(--bad);transition:color .4s ease}
-.pains .t{position:relative;justify-self:start}
-.pains .t::after{content:"";position:absolute;left:-2px;right:-2px;top:55%;height:2px;background:var(--bad);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease-out)}
-.pains.done li{color:var(--soft)}
-.pains.done svg{color:var(--soft)}
-.pains.done .t::after{transform:scaleX(1)}
-.pains.done li:nth-child(2) .t::after{transition-delay:.14s}.pains.done li:nth-child(3) .t::after{transition-delay:.28s}
+.pains li{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;align-items:center;padding:20px 4px;border-bottom:1px solid var(--line);font-size:clamp(17px,1.8vw,20px);font-weight:600}
+.pains .ic{position:relative;width:24px;height:24px}
+.pains .ic svg{position:absolute;inset:0;width:24px;height:24px;transition:opacity .2s ease,transform .3s var(--ease-out)}
+.pains .ic .x{color:var(--bad)}
+.pains .ic .v{color:var(--tealtxt);opacity:0;transform:scale(.8)}
+.pains.done .ic .x{opacity:0;transform:scale(.8)}
+.pains.done .ic .v{opacity:1;transform:none}
+.pains.done li:nth-child(2) .ic svg{transition-delay:.15s}.pains.done li:nth-child(3) .ic svg{transition-delay:.3s}
 .answer{max-width:760px;margin:28px auto 0;text-align:center;font-family:var(--fd);font-size:clamp(22px,2.6vw,30px);font-weight:750;color:var(--tealtxt);letter-spacing:-.02em;line-height:1.2}
 html.js .answer{opacity:0;transform:translateY(8px);transition:opacity .5s .5s ease,transform .6s .5s var(--ease-out)}
 html.js .pains.done~.answer{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.pains .t::after{transition:none}html.js .answer{transform:none;transition:opacity .3s ease}}
+@media(prefers-reduced-motion:reduce){.pains .ic svg{transition:none}html.js .answer{transform:none;transition:opacity .3s ease}}
 /* el momento: el libro se verifica mientras bajas */
 .pin{position:relative;background:var(--paper);padding-inline:max(5vw,16px)}
 html.js .pin.live{height:320vh}
@@ -277,10 +277,10 @@ footer .brand svg{width:28px;height:28px}
  html.js .pin.live .stage{align-items:flex-start;padding-block:14px}
  html.js .pin.live .sgrid{gap:12px;display:flex;flex-direction:column;align-items:stretch}
  html.js .pin.live .sgrid>div:first-child{display:contents}
- html.js .pin.live .sgrid .head{order:0}html.js .pin.live .sgrid .win{order:1}html.js .pin.live .steps{order:2}
+ html.js .pin.live .sgrid .head{order:0}html.js .pin.live .steps{order:1}html.js .pin.live .sgrid .win{order:2}
  html.js .pin.live .sgrid .head p,html.js .pin.live .req1{display:none}
  html.js .pin.live .sgrid h2{font-size:26px}
- html.js .pin.live .steps{margin-top:6px;min-height:104px}
+ html.js .pin.live .steps{margin:0;min-height:84px}
  html.js .pin.live .steps::before,html.js .pin.live .steps::after{display:none}
  html.js .pin.live .steps li{padding:0}
  html.js .pin.live .steps li:not(.cur){display:none}
@@ -365,9 +365,9 @@ footer .brand svg{width:28px;height:28px}
     <div class="wrap">
       <div class="head center"><h2>¿Todavía revisas las facturas una por una en el SIAT?</h2></div>
       <ul class="pains">
-        <li><svg aria-hidden="true"><use href="#tri"/></svg><span class="t">Horas copiando NIT, número y CUF en la consulta del SIN.</span></li>
-        <li><svg aria-hidden="true"><use href="#tri"/></svg><span class="t">Una factura anulada o con otro monto se te pasa y afecta el crédito fiscal.</span></li>
-        <li><svg aria-hidden="true"><use href="#tri"/></svg><span class="t">Bajar y renombrar cada PDF para el respaldo del mes.</span></li>
+        <li><span class="ic" aria-hidden="true"><svg class="x"><use href="#tri"/></svg><svg class="v"><use href="#ck"/></svg></span><span class="t">Horas copiando NIT, número y CUF en la consulta del SIN.</span></li>
+        <li><span class="ic" aria-hidden="true"><svg class="x"><use href="#tri"/></svg><svg class="v"><use href="#ck"/></svg></span><span class="t">Una factura anulada o con otro monto se te pasa y afecta el crédito fiscal.</span></li>
+        <li><span class="ic" aria-hidden="true"><svg class="x"><use href="#tri"/></svg><svg class="v"><use href="#ck"/></svg></span><span class="t">Bajar y renombrar cada PDF para el respaldo del mes.</span></li>
       </ul>
       <p class="answer">El Analizador hace las tres cosas por ti, de una sola vez.</p>
     </div>
