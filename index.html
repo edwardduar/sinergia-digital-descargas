@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analizador de Facturas SIAT</title>
-<meta name="claude:search" content="Página de venta simple de un programa de Windows para contadores en Bolivia que verifica el libro de compras en el SIN en segundos, descarga los PDF de las facturas y entrega un Excel con las facturas con problemas. Abre con el problema, sigue con tres pasos, lo que detecta, quiénes somos y los precios al final, con prueba gratis. Diseño azul marino y verde azulado, pensado para el celular. También: landing page, software contable.">
+<meta name="claude:search" content="Página de venta de un programa de Windows para contadores en Bolivia que verifica el libro de compras en el SIN, descarga los PDF de las facturas y entrega un Excel con las facturas con problemas. Dirección visual de libro contable: papel con renglones, tinta azul marino, sellos de verificación. Al bajar, el libro se verifica fila por fila y las alertas suben primero. Precios al final, con prueba gratis. También: landing page, software contable.">
 <meta name="description" content="Programa para Windows que descarga y verifica en el SIN las facturas de tu libro de compras y te entrega un Excel con alertas. Licencia anual desde Bs 700. Prueba gratis con 30 facturas.">
+<meta name="theme-color" content="#0a2350">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Analizador de Facturas SIAT · Sinergia Digital">
 <meta property="og:description" content="Descarga y verifica en el SIN las facturas de tu libro de compras. Licencia anual desde Bs 700. Prueba gratis con 30 facturas.">
@@ -14,313 +15,348 @@
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-/* VOICE everyday sale to accountants: confident, clean, trustworthy
-   IDEA the accountant's Excel result sheet: every invoice ticked or flagged, set on the brand's navy-to-teal
-   PICTURE a floating report window with progress, rows and two alert chips over a fine grid
-   COLOUR navy #0a2350, deep #0b3d63, teal #007f8c, accent #00c8c0, white; green only for WhatsApp
-   TYPE Plus Jakarta Sans throughout (one font file family, fast)
-   LAYOUT laptop: hero text left, report right, stat cards overlapping the hero edge; phone: title, report, buttons, floating WhatsApp */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07142a);--ink:light-dark(#0b1a33,#e9f2f8);--soft:light-dark(#506079,#a7bbcc);--panel:light-dark(#f2f8fa,#0d2140);--panel2:light-dark(#e6f3f5,#112a4d);--line:light-dark(#dbe7ed,#1c3558);--navy:#0a2350;--deep:#0b3d63;--teal:#007f8c;--acc:#00c8c0;--tealtxt:light-dark(#00707b,#3fd9d1);--shadow:light-dark(0 1px 2px rgba(10,35,80,.06),0 1px 2px rgba(0,0,0,.4))}
+/* DIRECCIÓN  El libro de compras del contador: papel con renglones, tinta azul marino, sellos de verificación.
+   MOMENTO    Al bajar por "Así de fácil", el libro se verifica fila por fila y las alertas suben primero (pin + scrub).
+   COLOR      Tinta #0a2350, verde azulado #007f8c / #00c8c0 solo como acento, rojo y ámbar solo para alertas, verde WhatsApp solo en WhatsApp. Sin degradados.
+   TIPOS      Bricolage Grotesque en títulos, Plus Jakarta Sans en texto, cifras tabulares.
+   MOVIMIENTO ease-out fuerte, 120-600 ms, una entrada del hero al cargar, tachado de los problemas, un pin. Todo en reposo con movimiento reducido. */
+:root{color-scheme:light dark;
+ --paper:light-dark(#f4f6f5,#081427);--surface:light-dark(#ffffff,#0c1c34);--ink:light-dark(#0b1a33,#e8f0f6);--soft:light-dark(#4d5b70,#a8b8ca);
+ --line:light-dark(#dbe3e3,#1d3150);--rule:light-dark(rgba(10,35,80,.075),rgba(255,255,255,.05));--margin:light-dark(#ecbfb8,#5b2b36);
+ --navy:#0a2350;--teal:#007f8c;--acc:#00c8c0;--tealtxt:light-dark(#00707b,#3fd9d1);
+ --ok:light-dark(#08804f,#4fd08f);--okbg:light-dark(#e3f6ec,rgba(79,208,143,.14));
+ --bad:light-dark(#c62828,#ff8a8a);--badbg:light-dark(#fdeaea,rgba(255,138,138,.14));
+ --warn:light-dark(#a35f00,#ffc061);--warnbg:light-dark(#fff2dc,rgba(255,192,97,.14));
+ --solid:light-dark(#0a2350,#00c8c0);--solidink:light-dark(#ffffff,#04282c);
+ --ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1);
+ --navh:64px;--fd:"Bricolage Grotesque","Plus Jakarta Sans",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--navh) + 12px)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{letter-spacing:-.025em;line-height:1.08;margin:0;font-weight:800}
-h2{font-size:clamp(28px,4vw,42px);text-wrap:balance}
-h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+::selection{background:color-mix(in srgb,var(--acc) 35%,transparent)}
+h1,h2,h3{font-family:var(--fd);letter-spacing:-.025em;line-height:1.05;margin:0;font-weight:750;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,48px)}
+h3{font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
 p{margin:0}
-a{color:inherit}
+a{color:inherit;text-underline-offset:3px}
 img,svg{max-width:100%}
 .wrap{max-width:1180px;margin:0 auto}
-.band{padding-block:clamp(56px,7vw,104px);padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(64px,8vw,120px);padding-inline:max(5vw,16px)}
 .head{max-width:680px}
 .head p{color:var(--soft);font-size:18px;margin-top:14px}
 .center{text-align:center;margin-inline:auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font:700 16px "Plus Jakarta Sans",sans-serif;text-decoration:none;white-space:nowrap;transition:transform .15s,background .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-1px)}
+.paper{background:var(--paper)}
+/* botones: un solo sistema */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:12px;font:700 16px "Plus Jakarta Sans",sans-serif;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;transition:transform .16s var(--ease-out),background-color .2s ease,box-shadow .2s ease}
 .btn svg{width:20px;height:20px;flex:none}
+.btn:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-1px)}.btn:active{transform:scale(.97)}}
 .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.wa{background:#25d366;color:#04301a;box-shadow:0 6px 18px rgba(37,211,102,.28)}
+.wa{background:#25d366;color:#04301a}
 .wa:hover{background:#2be074}
-.ghost{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.4);color:#fff}
-.ghost:hover{background:rgba(255,255,255,.16)}
-.solid{background:var(--navy);color:#fff}
-:root[data-theme=dark] .solid{background:var(--acc);color:#04282c}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .solid{background:var(--acc);color:#04282c}}
+.solid{background:var(--solid);color:var(--solidink)}
+.solid:hover{background:light-dark(#12306a,#2ad8d0)}
+.dl{background:#fff;color:var(--navy)}
+.dl:hover{background:#e6f7f7}
 /* nav */
-.nav{position:sticky;top:0;z-index:20;background:rgba(10,35,80,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px);max-width:none}
-.nav .in{max-width:1180px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:17px;text-decoration:none;letter-spacing:-.01em}
-.brand svg{width:38px;height:38px;flex:none}
-.links{display:flex;gap:24px;font-size:15px;font-weight:600}
-.links a{text-decoration:none;color:#c9dfe9}
-.links a:hover{color:#fff}
-.nav .btn{min-height:42px;padding:0 16px;font-size:15px;box-shadow:none}
-/* hero */
-.hero{position:relative;background:radial-gradient(120% 90% at 85% 10%,#0f5a7a 0%,transparent 55%),linear-gradient(165deg,var(--navy) 0%,var(--deep) 55%,var(--teal) 100%);color:#fff;overflow:hidden;padding-bottom:clamp(96px,10vw,140px)}
-.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#000 0%,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 85%);pointer-events:none}
-.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(32px,5vw,72px);align-items:center}
-.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(0,200,192,.14);border:1px solid rgba(0,200,192,.4);color:#bff4f0;padding:6px 14px;border-radius:30px;font-size:14px;font-weight:600}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(0,200,192,.25)}
-.hero h1{font-size:clamp(36px,5.4vw,60px);margin-top:20px;text-wrap:balance}
-.hero h1 span{color:#7ff0e9}
-.lead{font-size:clamp(17px,1.6vw,19px);color:#d3e8f0;margin-top:20px;max-width:33em}
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:saturate(1.3) blur(10px);-webkit-backdrop-filter:saturate(1.3) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s ease}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px);height:var(--navh)}
+@media(min-width:1310px){.nav .in{padding-inline:0}}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-weight:750;font-size:18px;text-decoration:none;letter-spacing:-.015em}
+.brand svg{width:36px;height:36px;flex:none}
+.links{display:flex;gap:26px;font-size:15px;font-weight:600}
+.links a{text-decoration:none;color:var(--soft);background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;padding-bottom:2px;transition:background-size .25s var(--ease-out),color .2s ease}
+.links a:hover{color:var(--ink);background-size:100% 1.5px}
+.nav .btn{min-height:44px;padding:0 16px;font-size:15px}
+.secnav{display:none}
+/* hero: hoja de libro contable */
+.hero{position:relative;background:var(--paper);overflow:hidden;padding-top:clamp(40px,6vw,88px);padding-bottom:clamp(64px,8vw,112px)}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 35px,var(--rule) 35px 36px);pointer-events:none}
+.hero::after{content:"";position:absolute;top:0;bottom:0;left:max(calc((100vw - 1180px)/2 - 28px),8px);width:1.5px;background:var(--margin);opacity:.8;pointer-events:none}
+.hgrid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(40px,5vw,64px);line-height:1.02}
+.hero h1 .l{display:block}.hero h1 .l2{display:inline}
+.hero h1 span.k{color:var(--tealtxt);background:linear-gradient(color-mix(in srgb,var(--acc) 30%,transparent),color-mix(in srgb,var(--acc) 30%,transparent)) 0 88%/100% .22em no-repeat;padding-inline:.04em}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft);margin-top:24px;max-width:33em}
+.lead b{color:var(--ink);font-weight:700}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.checks{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;padding:0;list-style:none;font-size:15px;color:#d3e8f0}
-.checks li{display:flex;align-items:center;gap:8px;white-space:nowrap}
-.checks svg{width:18px;height:18px;color:var(--acc);flex:none}
-/* report window */
-.stage{position:relative}
-.rep{position:relative;background:#fff;color:#0b1a33;border-radius:18px;box-shadow:0 30px 60px -20px rgba(1,10,30,.6),0 0 0 1px rgba(255,255,255,.1);overflow:hidden}
-.bar3{display:flex;align-items:center;gap:8px;padding:11px 14px;background:#f3f6f8;border-bottom:1px solid #e3eaef;font-size:13px;font-weight:600;color:#40506a}
-.bar3 b{width:10px;height:10px;border-radius:50%;background:#ff6058}.bar3 b:nth-child(2){background:#ffbd2e}.bar3 b:nth-child(3){background:#28c840;margin-right:8px}
-.xl{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:4px;background:#107c41;color:#fff;font-size:12px;font-weight:800}
-.prog{padding:18px 18px 12px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 26px;margin:28px 0 0;padding:0;list-style:none;font-size:15px;color:var(--soft)}
+.facts li{display:flex;align-items:center;gap:8px}
+.facts svg{width:18px;height:18px;color:var(--tealtxt);flex:none}
+/* ventana del programa */
+.win{position:relative;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 0 rgba(10,35,80,.04),0 28px 56px -28px rgba(10,35,80,.38);overflow:hidden}
+.wbar{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;color:var(--soft)}
+.xl{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:4px;background:#107c41;color:#fff;font-size:11px;font-weight:800;flex:none}
+.wbar .sp{margin-left:auto;font-weight:600}
+.prog{padding:18px 18px 14px}
 .prog .r{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.big{font-weight:800;font-size:clamp(28px,3.4vw,36px);letter-spacing:-.03em;white-space:nowrap}
-.mut{color:#5a6a80;font-size:14px;white-space:nowrap}
-.track{height:10px;border-radius:6px;background:#e5eff2;margin-top:12px;overflow:hidden}
-.track div{height:100%;background:linear-gradient(90deg,var(--teal),var(--acc));transform-origin:left;animation:fill 2.6s cubic-bezier(.2,.7,.2,1)}
-@keyframes fill{from{transform:scaleX(.03)}to{transform:scaleX(1)}}
-.tscroll{overflow-x:auto}
+.big{font-family:var(--fd);font-weight:750;font-size:clamp(30px,3.4vw,40px);letter-spacing:-.03em;white-space:nowrap;line-height:1}
+.mut{color:var(--soft);font-size:14px;white-space:nowrap}
+.track{height:8px;border-radius:4px;background:light-dark(#e6eeee,#17304f);margin-top:14px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--teal);transform-origin:left;transform:scaleX(var(--f,1))}
 .tbl{width:100%;border-collapse:collapse;font-size:14px}
-.tbl th{text-align:left;font-weight:600;color:#5a6a80;font-size:12.5px;padding:9px 18px;border-block:1px solid #e3eaef;background:#f8fbfc}
-.tbl td{padding:10px 18px;border-bottom:1px solid #eef3f6;white-space:nowrap}
+.tbl th{text-align:left;font-weight:600;color:var(--soft);font-size:12.5px;padding:9px 18px;border-block:1px solid var(--line);background:var(--paper)}
+.tbl td{padding:11px 18px;border-bottom:1px solid var(--line);white-space:nowrap}
 .tbl tr:last-child td{border-bottom:0}
-.n{text-align:right;font-variant-numeric:tabular-nums}
-.st{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:12.5px;padding:3px 10px;border-radius:20px}
-.ok{color:#08804f}.st.ok{background:#e3f6ec}
-.bad{color:#c62828}.st.bad{background:#fdeaea}
-.warn{color:#a86400}.st.warn{background:#fff2dc}
-.cap{padding:10px 18px;font-size:12.5px;color:#5a6a80;background:#f8fbfc;border-top:1px solid #e3eaef}
-.chip{position:absolute;display:flex;align-items:center;gap:10px;background:#fff;color:#0b1a33;border-radius:14px;padding:10px 14px;box-shadow:0 18px 36px -12px rgba(1,10,30,.55);font-size:13.5px;font-weight:600;white-space:nowrap}
-.chip em{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;font-weight:800}
-.chip small{display:block;color:#5a6a80;font-weight:500;font-size:12px}
-.c1{left:-26px;bottom:72px}.c1 em{background:#fdeaea;color:#c62828}
-.c2{right:-20px;top:-22px}.c2 em{background:#e0f7f6;color:var(--teal)}
-@media(prefers-reduced-motion:no-preference){.chip{animation:float 6s ease-in-out infinite}.c2{animation-delay:-3s}}
-@keyframes float{50%{transform:translateY(-6px)}}
-@media(prefers-reduced-motion:reduce){.track div{animation:none}}
-/* stats */
-.stats{position:relative;z-index:2;margin-top:calc(-1 * clamp(64px,7vw,92px));padding-inline:max(5vw,16px)}
-.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 50px -30px rgba(10,35,80,.45)}
-.sgrid div{padding:24px 22px;border-right:1px solid var(--line)}
-.sgrid div:last-child{border-right:0}
-.sgrid b{display:block;font-size:clamp(22px,2.4vw,28px);font-weight:800;letter-spacing:-.02em;color:var(--tealtxt);line-height:1.15}
-.sgrid span{display:block;color:var(--soft);font-size:15px;margin-top:6px}
-/* videos */
-.dark{background:linear-gradient(180deg,var(--navy),#0a2b5a);color:#fff}
-.dark .head p{color:#c3dbe7}
-.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:40px}
-.vid h3{margin-top:18px}
-.vid p{color:#c3dbe7;margin-top:6px}
-.dur{display:inline-block;margin-left:8px;font-size:13px;font-weight:700;color:#04282c;background:var(--acc);padding:2px 8px;border-radius:8px;vertical-align:3px}
-.frame{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:linear-gradient(150deg,#0e3561,#0b4f6e 60%,var(--teal));box-shadow:0 24px 50px -24px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.1)}
+.n{text-align:right}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:12.5px;padding:3px 10px;border-radius:20px;white-space:nowrap}
+.st.ok{color:var(--ok);background:var(--okbg)}
+.st.bad{color:var(--bad);background:var(--badbg)}
+.st.warn{color:var(--warn);background:var(--warnbg)}
+.cap{padding:10px 18px;font-size:12.5px;color:var(--soft);border-top:1px solid var(--line)}
+/* entrada del hero, una vez */
+@media(prefers-reduced-motion:no-preference){
+ .hero h1 .l,.lead,.cta,.facts{animation:rise .7s var(--ease-out) both}
+ .hero h1 .l:nth-child(2){animation-delay:.08s}
+ .lead{animation-delay:.18s}.cta{animation-delay:.24s}.facts{animation-delay:.3s}
+ .hero .win{animation:rise .8s .2s var(--ease-out) both}
+ .hero h1 span.k{animation:mark .7s .55s var(--ease-out) both}
+ .hero .track i{animation:fill 1.6s .5s var(--ease-out) both}
+ .hero .tbl tbody tr{animation:tick .45s var(--ease-out) both}
+ .hero .tbl tbody tr:nth-child(1){animation-delay:.9s}.hero .tbl tbody tr:nth-child(2){animation-delay:1s}.hero .tbl tbody tr:nth-child(3){animation-delay:1.1s}
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes mark{from{background-size:0 .22em}}
+@keyframes fill{from{transform:scaleX(.03)}}
+@keyframes tick{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){@keyframes rise{from{opacity:0}}}
+/* problema: se tachan */
+.pains{list-style:none;padding:0;margin:36px auto 0;max-width:760px;border-top:1px solid var(--line)}
+.pains li{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;align-items:center;padding:20px 4px;border-bottom:1px solid var(--line);font-size:clamp(17px,1.8vw,20px);font-weight:600;transition:color .4s ease}
+.pains svg{width:24px;height:24px;color:var(--bad);transition:color .4s ease}
+.pains .t{position:relative;justify-self:start}
+.pains .t::after{content:"";position:absolute;left:-2px;right:-2px;top:55%;height:2px;background:var(--bad);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease-out)}
+.pains.done li{color:var(--soft)}
+.pains.done svg{color:var(--soft)}
+.pains.done .t::after{transform:scaleX(1)}
+.pains.done li:nth-child(2) .t::after{transition-delay:.14s}.pains.done li:nth-child(3) .t::after{transition-delay:.28s}
+.answer{max-width:760px;margin:28px auto 0;text-align:center;font-family:var(--fd);font-size:clamp(22px,2.6vw,30px);font-weight:750;color:var(--tealtxt);letter-spacing:-.02em;line-height:1.2}
+html.js .answer{opacity:0;transform:translateY(8px);transition:opacity .5s .5s ease,transform .6s .5s var(--ease-out)}
+html.js .pains.done~.answer{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.pains .t::after{transition:none}html.js .answer{transform:none;transition:opacity .3s ease}}
+/* el momento: el libro se verifica mientras bajas */
+.pin{position:relative;background:var(--paper);padding-inline:max(5vw,16px)}
+html.js .pin.live{height:320vh}
+.stage{padding-block:clamp(56px,7vw,96px)}
+html.js .pin.live .stage{position:sticky;top:var(--navh);height:calc(100vh - var(--navh));display:flex;align-items:center;padding-block:24px}
+.sgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,80px);align-items:center;width:100%}
+.steps{list-style:none;padding:0;margin:34px 0 0;position:relative;counter-reset:s}
+.steps::before,.steps::after{content:"";position:absolute;left:19px;top:20px;bottom:20px;width:2px;background:var(--line)}
+.steps::after{background:var(--teal);transform-origin:top;transform:scaleY(var(--p,1))}
+.steps li{counter-increment:s;position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 18px;padding:14px 0}
+.steps li::before{content:attr(data-n);grid-row:span 2;position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--surface);border:2px solid var(--line);color:var(--soft);font-family:var(--fd);font-weight:750;font-size:17px;transition:background-color .25s ease,border-color .25s ease,color .25s ease}
+.steps p{color:var(--soft)}
+.steps h3,.steps p{transition:opacity .25s ease}
+.steps li.on::before{background:var(--solid);border-color:var(--solid);color:var(--solidink)}
+html.js .pin.live .steps li:not(.on) h3,html.js .pin.live .steps li:not(.on) p{opacity:.45}
+.req1{margin-top:22px;color:var(--soft);font-size:15px}
+/* libro dentro de la ventana */
+.ledger{position:relative;height:calc(6 * var(--rh));--rh:46px}
+.lhead,.lrow{display:grid;grid-template-columns:5em minmax(0,1fr) 7em 10.5em;align-items:center;gap:28px;padding:0 18px}
+.lhead{height:38px;font-size:12.5px;font-weight:600;color:var(--soft);background:var(--paper);border-block:1px solid var(--line)}
+.lrow{position:absolute;left:0;right:0;top:0;height:var(--rh);border-bottom:1px solid var(--line);font-size:14px;background:var(--surface);transform:translateY(calc(var(--o) * 100%));transition:transform .55s var(--ease-io),background-color .3s ease}
+.sorted .lrow{transform:translateY(calc(var(--s) * 100%))}
+.lrow .nit{color:var(--soft)}
+.lrow .n,.lhead .n{text-align:right}
+.lrow .stc{position:relative;height:26px}
+.lrow .stc>*{position:absolute;left:0;top:0;transition:opacity .18s ease,transform .22s var(--ease-out)}
+.lrow .pend{color:var(--soft);font-size:13px;line-height:26px}
+.lrow .st{opacity:0;transform:scale(.92)}
+.lrow.on .pend{opacity:0}
+.lrow.on .st{opacity:1;transform:none}
+.sorted .lrow.alert{background:light-dark(#fff8f7,rgba(255,138,138,.06))}
+.wfoot{display:flex;align-items:center;gap:10px;padding:12px 18px;border-top:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--soft);min-height:48px}
+.wfoot .dot{width:8px;height:8px;border-radius:50%;background:var(--line);flex:none;transition:background-color .25s ease}
+.pin[data-step="1"] .wfoot .dot{background:var(--acc)}
+.pin[data-step="2"] .wfoot .dot{background:#107c41}
+.wfoot span{display:none}
+.pin[data-step="0"] .wfoot .f0,.pin[data-step="1"] .wfoot .f1,.pin[data-step="2"] .wfoot .f2{display:inline}
+@media(prefers-reduced-motion:reduce){.lrow,.lrow .stc>*{transition:none}}
+/* videos: banda azul marino plana */
+.navyband{background:var(--navy);color:#fff}
+.navyband .head p{color:#c3d6e3}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:40px}
+.vid h3{margin-top:18px;display:flex;align-items:center;gap:10px}
+.dur{font-family:"Plus Jakarta Sans",sans-serif;font-size:13px;font-weight:700;color:#04282c;background:var(--acc);padding:2px 8px;border-radius:8px;letter-spacing:0}
+.frame{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0e2b55;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
 .frame iframe,.frame video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
 .ph{position:absolute;inset:0;display:grid;grid-template-rows:1fr auto;padding:16px}
-.ph .scr{background:rgba(255,255,255,.97);color:#0b1a33;border-radius:10px;padding:10px 12px;font-size:12.5px;overflow:hidden;align-self:center}
+.ph .scr{background:#fff;color:#0b1a33;border-radius:10px;padding:10px 12px;font-size:12.5px;overflow:hidden;align-self:center}
 .ph .ln{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #edf3f5;white-space:nowrap}
 .ph .ln span:first-child{overflow:hidden;text-overflow:ellipsis}
+.ph .ok{color:#08804f}.ph .bad{color:#c62828}.ph .warn{color:#a35f00}
 .ph .pc{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:#d5e9f0}
 .play{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
 .play::before{content:"";border-left:13px solid var(--navy);border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
 .vlink{display:inline-block;margin-top:10px;font-size:14px;color:#7ff0e9;min-height:24px}
-/* features */
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:40px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,32px)}
-.ico{width:48px;height:48px;border-radius:14px;background:linear-gradient(150deg,var(--deep),var(--teal));color:#fff;display:grid;place-items:center;margin-bottom:16px}
-.ico svg{width:24px;height:24px}
-.ticks{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px}
-.ticks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;color:var(--soft)}
-.ticks svg{width:20px;height:20px;color:var(--tealtxt);margin-top:2px}
-/* alerts */
-.agrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:40px}
-.al{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
-.al .sv{grid-row:span 2;width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
-.al .sv svg{width:20px;height:20px}
-.al.a .sv{background:color-mix(in srgb,#e53935 14%,transparent);color:light-dark(#c62828,#ff8a8a)}
-.al.m .sv{background:color-mix(in srgb,#f59e0b 18%,transparent);color:light-dark(#a86400,#ffc061)}
-.al b{font-size:16px}
-.al b small{font-size:12px;font-weight:700;margin-left:8px;padding:2px 8px;border-radius:20px;vertical-align:1px}
-.al.a b small{background:color-mix(in srgb,#e53935 14%,transparent);color:light-dark(#c62828,#ff8a8a)}
-.al.m b small{background:color-mix(in srgb,#f59e0b 18%,transparent);color:light-dark(#a86400,#ffc061)}
-.al p{color:var(--soft);font-size:15px}
-.tint{background:var(--panel)}
-/* excel mock */
-.xgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
-.xwin{background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 24px 50px -30px rgba(10,35,80,.45)}
-.xtop{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#107c41;color:#fff;font-weight:700;font-size:14px}
-.xrow{display:grid;grid-template-columns:11em minmax(0,1fr);gap:14px;padding:13px 18px;border-bottom:1px solid var(--line)}
-.xrow b{color:light-dark(#107c41,#4fd08f)}
-.xrow span{color:var(--soft);font-size:15px}
-.xtabs{display:flex;gap:2px;overflow-x:auto;padding:8px 10px 0;background:var(--panel2);font-size:12.5px;font-weight:600}
-.xtabs span{padding:6px 12px;border-radius:8px 8px 0 0;color:var(--soft);white-space:nowrap}
-.xtabs span:first-child{background:var(--bg);color:light-dark(#107c41,#4fd08f)}
-.xnote{display:grid;gap:14px;margin-top:24px}
-.xnote p{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;color:var(--soft)}
-.xnote svg{width:20px;height:20px;color:var(--tealtxt);margin-top:3px}
-/* steps */
-.steps{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;counter-reset:s;position:relative}
-.steps::before{content:"";position:absolute;top:23px;left:24px;right:24px;height:2px;background:linear-gradient(90deg,var(--teal),var(--acc));opacity:.35}
-.steps li{counter-increment:s;position:relative}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:linear-gradient(150deg,var(--navy),var(--teal));color:#fff;font-weight:800;font-size:18px;margin-bottom:18px;box-shadow:0 0 0 6px var(--bg)}
-.steps p{color:var(--soft);margin-top:8px}
-/* prices */
-.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:44px auto 0;max-width:880px;align-items:stretch}
-.price{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:clamp(26px,3vw,36px);display:flex;flex-direction:column;box-shadow:0 20px 40px -30px rgba(10,35,80,.4)}
-.price.hi{background:linear-gradient(165deg,var(--navy),var(--deep) 60%,var(--teal));color:#fff;border-color:transparent;box-shadow:0 30px 60px -28px rgba(10,35,80,.7)}
-.flag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--acc);color:#04282c;font-size:13px;font-weight:800;padding:6px 14px;border-radius:20px;white-space:nowrap}
-.price h3{font-size:20px}
+/* lo que detecta: hoja de alertas y archivos */
+.detect{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,72px);margin-top:44px;align-items:start}
+.detect h3{margin-bottom:16px}
+.sheet{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.sheet table{width:100%;border-collapse:collapse;font-size:15px}
+.sheet th{text-align:left;font-size:12.5px;font-weight:600;color:var(--soft);background:var(--paper);padding:10px 16px;border-bottom:1px solid var(--line)}
+.sheet td{padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+.sheet tr:last-child td{border-bottom:0}
+.sheet td:last-child{text-align:right;white-space:nowrap}
+.sheet td:first-child{color:var(--ink)}
+.sheet tbody tr{transition:background-color .15s ease}
+@media(hover:hover) and (pointer:fine){.sheet tbody tr:hover{background:var(--paper)}}
+.files{list-style:none;padding:0;margin:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.files li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line);color:var(--soft)}
+.files li b{color:var(--ink);font-weight:700}
+.fi{width:40px;height:46px;flex:none}
+/* nosotros */
+.us{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.contact{margin:0;border-top:1px solid var(--line)}
+.contact>div,.contact>a{display:grid;grid-template-columns:44px 7em minmax(0,1fr);gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.contact dt{color:var(--soft);font-size:14px;font-weight:600}
+.contact dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--paper);border:1px solid var(--line);color:var(--tealtxt);display:grid;place-items:center}
+.ico svg{width:21px;height:21px}
+.ico.w{background:#25d366;border-color:#25d366;color:#04301a}
+a.crow dd{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;justify-self:start;transition:background-size .25s var(--ease-out)}
+@media(hover:hover) and (pointer:fine){a.crow:hover dd{background-size:100% 1.5px}}
+/* precios */
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:44px auto 0;max-width:900px;align-items:stretch}
+.price{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(26px,3vw,36px);display:flex;flex-direction:column}
+.price.hi{background:var(--navy);color:#fff;border-color:var(--navy)}
+.flag{position:absolute;top:-14px;left:clamp(26px,3vw,36px);background:var(--acc);color:#04282c;font-size:13px;font-weight:800;padding:5px 12px;border-radius:20px;white-space:nowrap}
+.price h3{font-size:21px}
 .pc{color:var(--soft);font-size:15px;margin-top:4px}
-.hi .pc{color:#c3dbe7}
-.amt{display:flex;align-items:baseline;gap:6px;margin-top:20px;white-space:nowrap}
+.hi .pc{color:#c3d6e3}
+.amt{display:flex;align-items:baseline;gap:6px;margin-top:22px;white-space:nowrap;padding-top:20px;border-top:1px solid var(--line)}
+.hi .amt{border-top-color:rgba(255,255,255,.16)}
 .amt small{font-size:22px;font-weight:700}
-.amt strong{font-size:clamp(44px,5.4vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.amt strong{font-family:var(--fd);font-size:clamp(48px,5.6vw,64px);font-weight:750;letter-spacing:-.035em;line-height:1}
 .amt span{color:var(--soft);font-weight:600}
-.hi .amt span{color:#c3dbe7}
+.hi .amt span{color:#c3d6e3}
 .per{font-size:14px;font-weight:600;color:var(--tealtxt);margin-top:8px}
 .hi .per{color:#7ff0e9}
-.price .ticks{margin:22px 0 26px}
+.ticks{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:12px}
+.ticks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;color:var(--soft)}
+.ticks svg{width:20px;height:20px;color:var(--tealtxt);margin-top:2px}
 .hi .ticks li{color:#dcecf3}
 .hi .ticks svg{color:var(--acc)}
 .price .btn{margin-top:auto;width:100%}
-.offer{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;margin-top:30px;text-align:center}
-.offer b{display:inline-flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--acc) 20%,transparent);color:var(--ink);padding:8px 16px;border-radius:12px}
+.offer{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;margin-top:32px;text-align:center}
+.offer b{display:inline-flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--acc) 20%,transparent);color:var(--ink);padding:8px 16px;border-radius:10px}
 .offer span{color:var(--soft);align-self:center}
-/* demo */
-.demo{background:radial-gradient(90% 120% at 100% 0%,#0f5a7a,transparent 60%),linear-gradient(160deg,var(--navy),var(--teal));color:#fff;border-radius:26px;padding:clamp(30px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center}
-.demo p{color:#d3e8f0;margin-top:14px;font-size:17px}
+.fine{max-width:720px;margin:18px auto 0;text-align:center;color:var(--soft);font-size:15px}
+.demo{margin-top:56px;background:var(--navy);color:#fff;border-radius:18px;padding:clamp(30px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center;position:relative;overflow:hidden}
+.demo::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 35px,rgba(255,255,255,.045) 35px 36px);pointer-events:none}
+.demo>*{position:relative}
+.demo p{color:#c9dbe6;margin-top:14px;font-size:17px}
 .demo .side{display:grid;gap:12px;justify-items:start}
-.demo small{color:#c3dbe7;font-size:14px}
-.dl{background:#fff;color:var(--navy)}
-.dl:hover{background:#e6f7f7}
-/* faq */
-.faq{max-width:820px;margin:36px auto 0}
-.faq details{background:var(--bg);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;padding:0 20px}
-.faq summary{cursor:pointer;padding:18px 0;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--panel2);color:var(--tealtxt);font-size:20px;line-height:1}
-.faq details[open] summary::after{content:"−"}
-.faq p{color:var(--soft);padding-bottom:18px}
-/* contact */
-.contact{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
-.ct{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;text-decoration:none}
-.ct .ico{width:42px;height:42px;margin:0;flex:none;border-radius:12px}
-.ct .ico svg{width:21px;height:21px}
-.ct span{display:block;color:var(--soft);font-size:14px}
-.ct b{display:block;font-size:16.5px;margin-top:2px;overflow-wrap:anywhere}
-a.ct:hover{border-color:var(--teal)}
-footer{background:var(--navy);color:#b9d1de;padding:28px max(5vw,16px);font-size:14px}
+.demo small{color:#b9cddb;font-size:14px}
+footer{background:var(--paper);color:var(--soft);padding:28px max(5vw,16px);font-size:14px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
-footer .brand{font-size:15px}
-footer .brand svg{width:30px;height:30px}
+footer .brand{font-size:15px;color:var(--ink)}
+footer .brand svg{width:28px;height:28px}
 .fab{position:fixed;right:16px;bottom:16px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;color:#04301a;display:none;place-items:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.45)}
 .fab svg{width:30px;height:30px}
-@media(max-width:980px){.links{display:none}.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sgrid div:nth-child(2){border-right:0}.sgrid div:nth-child(-n+2){border-bottom:1px solid var(--line)}.contact{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before{display:none}}
-@media(max-width:820px){.hgrid,.xgrid,.demo{grid-template-columns:minmax(0,1fr)}.vids,.two,.agrid{grid-template-columns:minmax(0,1fr)}.c1{left:8px;bottom:-22px}.c2{right:8px}.stage{margin-bottom:22px}}
-@media(max-width:600px){.nav .btn span{display:none}.nav .btn{padding:0 13px}.cta .btn{flex:1 1 100%}.prices,.steps,.contact{grid-template-columns:minmax(0,1fr)}.tbl td,.tbl th{padding-inline:12px}.hide-s{display:none}.xrow{grid-template-columns:minmax(0,1fr);gap:2px}.fab{display:grid}.price.hi{order:-1}.flag{left:26px;transform:none}.sgrid div{padding:18px 16px}.chip{font-size:12.5px;padding:8px 11px}.chip em{width:26px;height:26px}}
-.pains{list-style:none;padding:0;margin:32px auto 0;max-width:720px;display:grid;gap:12px}
-.pains li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:17px;font-weight:600}
-.pains svg{width:24px;height:24px;color:light-dark(#c62828,#ff8a8a)}
-.answer{max-width:720px;margin:20px auto 0;text-align:center;font-size:clamp(19px,2.2vw,23px);font-weight:800;color:var(--tealtxt);letter-spacing:-.01em}
-.steps.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.head.center+.steps{margin-top:40px}
-.req1{margin-top:28px;text-align:center;color:var(--soft);font-size:15px}
-.vids.in{margin-top:36px}
-.vids.in .vlink{color:var(--tealtxt)}
-.flags{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
-.flags li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:12px;align-items:center;color:var(--soft)}
-.flags li::before,.legend i{content:"";width:10px;height:10px;border-radius:50%;display:inline-block}
-.flags li.a::before,.legend i.a{background:#e53935}
-.flags li.m::before,.legend i.m{background:#f59e0b}
-.legend{margin-top:16px;font-size:13.5px;color:var(--soft);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.legend i.m{margin-left:10px}
-.us{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
-.contact{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
-.ct{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:22px 16px}
-.ct .ico{display:grid;place-items:center}
-.ct .txt{display:block}
-.ct b{font-size:16px;color:var(--ink)}
-.fine{max-width:720px;margin:18px auto 0;text-align:center;color:var(--soft);font-size:15px}
-.demo.in{margin-top:36px}
-.secnav{display:none}
-@media(max-width:980px){.us{grid-template-columns:minmax(0,1fr)}
- .secnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 max(5vw,16px) 10px;font-size:14px;font-weight:600}
+@media(max-width:980px){
+ .links{display:none}
+ :root{--navh:104px}
+ .nav .in{height:60px}
+ .secnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 max(5vw,16px) 10px;font-size:14px;font-weight:600;height:44px;align-items:center}
  .secnav::-webkit-scrollbar{display:none}
- .secnav a{flex:none;text-decoration:none;color:#c9dfe9;border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:6px 12px}
- html{scroll-padding-top:116px}}
-@media(max-width:820px){.steps.s3{grid-template-columns:minmax(0,1fr)}.steps.s3::before{display:none}}
-@media(max-width:600px){.contact{grid-template-columns:minmax(0,1fr)}.ct b{font-size:15px}.pains li{font-size:16px}.checks li{white-space:normal}}
+ .secnav a{flex:none;text-decoration:none;color:var(--soft);border:1px solid var(--line);border-radius:20px;padding:5px 12px;background:var(--surface)}
+ .us{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:820px){
+ .hgrid,.sgrid,.detect,.demo{grid-template-columns:minmax(0,1fr)}
+ .vids{grid-template-columns:minmax(0,1fr)}
+ /* el pin en el celular: ventana arriba, solo el paso activo abajo */
+ html.js .pin.live .stage{align-items:flex-start;padding-block:14px}
+ html.js .pin.live .sgrid{gap:12px;display:flex;flex-direction:column;align-items:stretch}
+ html.js .pin.live .sgrid>div:first-child{display:contents}
+ html.js .pin.live .sgrid .head{order:0}html.js .pin.live .sgrid .win{order:1}html.js .pin.live .steps{order:2}
+ html.js .pin.live .sgrid .head p,html.js .pin.live .req1{display:none}
+ html.js .pin.live .sgrid h2{font-size:26px}
+ html.js .pin.live .steps{margin-top:6px;min-height:104px}
+ html.js .pin.live .steps::before,html.js .pin.live .steps::after{display:none}
+ html.js .pin.live .steps li{padding:0}
+ html.js .pin.live .steps li:not(.cur){display:none}
+ html.js .pin.live .steps li.cur h3,html.js .pin.live .steps li.cur p{opacity:1}
+}
+@media(max-width:600px){
+ .nav .btn span{display:none}.nav .btn{padding:0 13px}
+ .cta .btn{flex:1 1 100%}
+ .prices{grid-template-columns:minmax(0,1fr)}
+ .price.hi{order:-1}
+ .tbl td,.tbl th{padding-inline:12px}
+ .hide-s{display:none}
+ .fab{display:grid}
+ .ledger{--rh:42px}
+ .lhead,.lrow{grid-template-columns:4.3em minmax(0,1fr) 9.6em;padding:0 12px;font-size:13px}
+ .lrow .nit,.lhead .nit{display:none}
+ .lrow .st{font-size:11.5px;padding:3px 8px}
+ .contact>div,.contact>a{grid-template-columns:44px minmax(0,1fr);gap:4px 14px}
+ .contact .ico{grid-row:span 2}
+ .hero::after{display:none}
+ .pains li{font-size:16.5px}
+}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2350"/><stop offset="1" stop-color="#008f9a"/></linearGradient>
     <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
     <symbol id="dl" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></symbol>
     <symbol id="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".16"/><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m7.5 12.3 3 3 6-6.3"/></symbol>
     <symbol id="tri" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></symbol>
-    <symbol id="inf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></g></symbol>
+    <symbol id="logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0a2350"/><text x="32" y="38" text-anchor="middle" font-family="Bricolage Grotesque,Plus Jakarta Sans,sans-serif" font-weight="800" font-size="25" fill="#fff">SD</text><rect x="21" y="45" width="22" height="3" rx="1.5" fill="#00c8c0"/></symbol>
   </defs>
 </svg>
 
 <header class="nav">
-  <div class="wrap"><div class="in">
-    <a class="brand" href="#inicio" aria-label="Sinergia Digital, inicio">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="url(#lg)" stroke="rgba(255,255,255,.3)"/><text x="32" y="38" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="25" fill="#fff">SD</text><rect x="21" y="45" width="22" height="3" rx="1.5" fill="#00c8c0"/></svg>
-      Sinergia Digital
-    </a>
+  <div class="in">
+    <a class="brand" href="#inicio" aria-label="Sinergia Digital, inicio"><svg aria-hidden="true"><use href="#logo"/></svg>Sinergia Digital</a>
     <nav class="links" aria-label="Secciones"><a href="#como-funciona">Cómo funciona</a><a href="#detecta">Qué detecta</a><a href="#nosotros">Nosotros</a><a href="#precios">Precios</a></nav>
-    <a class="btn wa" href="https://wa.me/59171610578?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Analizador%20de%20Facturas%20SIAT" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span>716 105 78</span></a>
-  </div></div>
+    <a class="btn wa" href="https://wa.me/59171610578?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Analizador%20de%20Facturas%20SIAT" target="_blank" rel="noopener" aria-label="WhatsApp 716 105 78"><svg aria-hidden="true"><use href="#wa"/></svg><span>716 105 78</span></a>
+  </div>
   <nav class="secnav" aria-label="Secciones"><a href="#como-funciona">Cómo funciona</a><a href="#detecta">Qué detecta</a><a href="#nosotros">Nosotros</a><a href="#precios">Precios</a></nav>
 </header>
 
 <section class="hero band" id="inicio">
   <div class="wrap hgrid">
     <div>
-      <span class="pill"><i></i>Para contadores en Bolivia</span>
-      <h1>Verifica todo tu libro de compras en el SIN <span>en segundos, no en horas</span></h1>
-      <p class="lead">Abres el libro tal como lo bajas del SIN y el programa te dice qué facturas tienen problemas antes de declarar.</p>
+      <h1><span class="l">Verifica todo tu libro de compras en el SIN</span> <span class="l"><span class="k">en segundos, no en horas</span></span></h1>
+      <p class="lead"><b>Para contadores en Bolivia.</b> Abres el libro tal como lo bajas del SIN y el programa te dice qué facturas tienen problemas antes de declarar.</p>
       <div class="cta">
-        <a class="btn dl" href="#prueba"><svg><use href="#dl"/></svg>Probar gratis</a>
-        <a class="btn wa" href="https://wa.me/59171610578?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Analizador%20de%20Facturas%20SIAT" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Escríbenos</a>
+        <a class="btn solid" href="#prueba"><svg aria-hidden="true"><use href="#dl"/></svg>Probar gratis</a>
+        <a class="btn wa" href="https://wa.me/59171610578?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Analizador%20de%20Facturas%20SIAT" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Escríbenos</a>
       </div>
-      <ul class="checks">
-        <li><svg><use href="#ck"/></svg>1.000 facturas en 41 segundos</li>
-        <li><svg><use href="#ck"/></svg>PDF de cada factura, ordenados</li>
-        <li><svg><use href="#ck"/></svg>Prueba gratis con 30 facturas</li>
+      <ul class="facts">
+        <li><svg aria-hidden="true"><use href="#ck"/></svg>1.000 facturas en 41 segundos</li>
+        <li><svg aria-hidden="true"><use href="#ck"/></svg>PDF de cada factura, ordenados</li>
+        <li><svg aria-hidden="true"><use href="#ck"/></svg>Prueba gratis con 30 facturas</li>
       </ul>
     </div>
 
-    <div class="stage">
-      <figure class="rep" style="margin:0" aria-label="Ejemplo del reporte de resultados">
-        <div class="bar3"><b></b><b></b><b></b><span class="xl">X</span>Resultado · Libro de compras marzo</div>
-        <div class="prog">
-          <div class="r"><span class="big">1.000 / 1.000</span><span class="mut">verificadas en 41 s</span></div>
-          <div class="track"><div></div></div>
-        </div>
-        <div class="tscroll">
-          <table class="tbl">
-            <thead><tr><th>Factura</th><th class="hide-s">NIT emisor</th><th class="n">Total Bs</th><th>Estado</th></tr></thead>
-            <tbody>
-              <tr><td>N° 101</td><td class="hide-s">1000000011</td><td class="n">1.240,00</td><td><span class="st ok">Válida</span></td></tr>
-              <tr><td>N° 103</td><td class="hide-s">1000000033</td><td class="n">7.315,20</td><td><span class="st bad">Total no coincide</span></td></tr>
-              <tr><td>N° 104</td><td class="hide-s">1000000044</td><td class="n">52.000,00</td><td><span class="st warn">Bancarización</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <figcaption class="cap">Ejemplo ilustrativo con datos ficticios. El tiempo es de una prueba real con 1.000 facturas.</figcaption>
-      </figure>
-      <div class="chip c1" aria-hidden="true"><em>!</em><span>Total no coincide<small>Diferencia en Bs y qué hacer</small></span></div>
-      <div class="chip c2" aria-hidden="true"><em>✓</em><span>PDF descargados<small>ordenados por fecha</small></span></div>
-    </div>
+    <figure class="win" style="margin:0" aria-label="Ejemplo del reporte de resultados">
+      <div class="wbar"><span class="xl">X</span>Resultado · Libro de compras marzo</div>
+      <div class="prog">
+        <div class="r"><span class="big">1.000 / 1.000</span><span class="mut">verificadas en 41 s</span></div>
+        <div class="track"><i></i></div>
+      </div>
+      <table class="tbl">
+        <thead><tr><th>Factura</th><th class="hide-s">NIT emisor</th><th class="n">Total Bs</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td>N° 103</td><td class="hide-s">1000000033</td><td class="n">7.315,20</td><td><span class="st bad">Total no coincide</span></td></tr>
+          <tr><td>N° 104</td><td class="hide-s">1000000044</td><td class="n">52.000,00</td><td><span class="st warn">Bancarización</span></td></tr>
+          <tr><td>N° 101</td><td class="hide-s">1000000011</td><td class="n">1.240,00</td><td><span class="st ok">Válida</span></td></tr>
+        </tbody>
+      </table>
+      <figcaption class="cap">Ejemplo ilustrativo con datos ficticios. El tiempo es de una prueba real con 1.000 facturas.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -329,24 +365,48 @@ footer .brand svg{width:30px;height:30px}
     <div class="wrap">
       <div class="head center"><h2>¿Todavía revisas las facturas una por una en el SIAT?</h2></div>
       <ul class="pains">
-        <li><svg><use href="#tri"/></svg><span>Horas copiando NIT, número y CUF en la consulta del SIN.</span></li>
-        <li><svg><use href="#tri"/></svg><span>Una factura anulada o con otro monto se te pasa y afecta el crédito fiscal.</span></li>
-        <li><svg><use href="#tri"/></svg><span>Bajar y renombrar cada PDF para el respaldo del mes.</span></li>
+        <li><svg aria-hidden="true"><use href="#tri"/></svg><span class="t">Horas copiando NIT, número y CUF en la consulta del SIN.</span></li>
+        <li><svg aria-hidden="true"><use href="#tri"/></svg><span class="t">Una factura anulada o con otro monto se te pasa y afecta el crédito fiscal.</span></li>
+        <li><svg aria-hidden="true"><use href="#tri"/></svg><span class="t">Bajar y renombrar cada PDF para el respaldo del mes.</span></li>
       </ul>
       <p class="answer">El Analizador hace las tres cosas por ti, de una sola vez.</p>
     </div>
   </section>
 
-  <section class="band tint" id="como-funciona">
+  <section class="pin" id="como-funciona" data-step="2">
+    <div class="stage">
+      <div class="wrap sgrid">
+        <div>
+          <div class="head"><h2>Así de fácil</h2><p>Sin preparar ni editar archivos.</p></div>
+          <ol class="steps">
+            <li class="on" data-n="1"><h3>Baja tu libro de compras del SIN</h3><p>Como siempre, y lo descomprimes.</p></li>
+            <li class="on" data-n="2"><h3>Ábrelo en el programa</h3><p>Consulta cada factura en el SIN y baja los PDF.</p></li>
+            <li class="on cur" data-n="3"><h3>Corrige solo lo marcado</h3><p>Recibes un Excel con lo que tiene problemas primero.</p></li>
+          </ol>
+          <p class="req1">Funciona en Windows, con internet. Sirve para compras confirmadas y no confirmadas.</p>
+        </div>
+        <figure class="win sorted" style="margin:0" aria-label="Ejemplo: el programa verifica el libro de compras y pone las alertas primero">
+          <div class="wbar"><span class="xl">X</span>Libro de compras marzo<span class="sp" aria-live="off"><span class="cnt">1.000</span> / 1.000</span></div>
+          <div class="prog" style="padding-block:12px 14px"><div class="track" style="margin-top:0"><i class="lbar"></i></div></div>
+          <div class="lhead"><span>Factura</span><span class="nit">NIT emisor</span><span class="n">Total Bs</span><span>Estado</span></div>
+          <div class="ledger">
+            <div class="lrow on" style="--o:0;--s:3"><span>N° 101</span><span class="nit">1000000011</span><span class="n">1.240,00</span><span class="stc"><span class="pend">Sin verificar</span><span class="st ok">Válida</span></span></div>
+            <div class="lrow on" style="--o:1;--s:4"><span>N° 102</span><span class="nit">1000000022</span><span class="n">860,50</span><span class="stc"><span class="pend">Sin verificar</span><span class="st ok">Válida</span></span></div>
+            <div class="lrow on alert" style="--o:2;--s:0"><span>N° 103</span><span class="nit">1000000033</span><span class="n">7.315,20</span><span class="stc"><span class="pend">Sin verificar</span><span class="st bad">Total no coincide</span></span></div>
+            <div class="lrow on alert" style="--o:3;--s:2"><span>N° 104</span><span class="nit">1000000044</span><span class="n">52.000,00</span><span class="stc"><span class="pend">Sin verificar</span><span class="st warn">Bancarización</span></span></div>
+            <div class="lrow on" style="--o:4;--s:5"><span>N° 105</span><span class="nit">1000000055</span><span class="n">312,00</span><span class="stc"><span class="pend">Sin verificar</span><span class="st ok">Válida</span></span></div>
+            <div class="lrow on alert" style="--o:5;--s:1"><span>N° 106</span><span class="nit">1000000066</span><span class="n">2.150,00</span><span class="stc"><span class="pend">Sin verificar</span><span class="st bad">Anulada en el SIN</span></span></div>
+          </div>
+          <figcaption class="wfoot"><i class="dot" aria-hidden="true"></i><span class="f0">Libro abierto tal como lo bajaste del SIN</span><span class="f1">Consultando cada factura en el SIN…</span><span class="f2">Excel listo, con las alertas primero</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band navyband" aria-labelledby="videos-t">
     <div class="wrap">
-      <div class="head center"><h2>Así de fácil</h2><p>Sin preparar ni editar archivos.</p></div>
-      <ol class="steps s3">
-        <li><h3>Baja tu libro de compras del SIN</h3><p>Como siempre, y lo descomprimes.</p></li>
-        <li><h3>Ábrelo en el programa</h3><p>Consulta cada factura en el SIN y baja los PDF.</p></li>
-        <li><h3>Corrige solo lo marcado</h3><p>Recibes un Excel con lo que tiene problemas primero.</p></li>
-      </ol>
-      <p class="req1">Funciona en Windows, con internet. Sirve para compras confirmadas y no confirmadas.</p>
-      <div class="vids in">
+      <div class="head"><h2 id="videos-t">Míralo funcionar</h2></div>
+      <div class="vids">
         <div class="vid">
           <div class="frame" data-video="descarga">
             <div class="ph">
@@ -379,49 +439,53 @@ footer .brand svg{width:30px;height:30px}
 
   <section class="band" id="detecta">
     <div class="wrap">
-      <div class="head center"><h2>Lo que detecta y lo que te entrega</h2></div>
-      <div class="two">
-        <div class="card">
+      <div class="head"><h2>Lo que detecta y lo que te entrega</h2></div>
+      <div class="detect">
+        <div>
           <h3>Te avisa si una factura…</h3>
-          <ul class="flags">
-            <li class="a">está anulada en el SIN</li>
-            <li class="a">tiene otro total que en tu libro</li>
-            <li class="a">está a nombre de otro NIT</li>
-            <li class="a">está repetida en el libro</li>
-            <li class="a">tiene base de crédito fiscal mayor al total</li>
-            <li class="a">es manual o de contingencia</li>
-            <li class="m">tiene otra fecha que en tu libro</li>
-            <li class="m">tiene crédito fiscal distinto al 13%</li>
-            <li class="m">es de Bs 50.000 o más (revisar bancarización)</li>
-          </ul>
-          <p class="legend"><i class="a"></i>Gravedad alta <i class="m"></i>Gravedad media</p>
+          <div class="sheet">
+            <table>
+              <thead><tr><th>Alerta</th><th>Gravedad</th></tr></thead>
+              <tbody>
+                <tr><td>está anulada en el SIN</td><td><span class="st bad">Alta</span></td></tr>
+                <tr><td>tiene otro total que en tu libro</td><td><span class="st bad">Alta</span></td></tr>
+                <tr><td>está a nombre de otro NIT</td><td><span class="st bad">Alta</span></td></tr>
+                <tr><td>está repetida en el libro</td><td><span class="st bad">Alta</span></td></tr>
+                <tr><td>tiene base de crédito fiscal mayor al total</td><td><span class="st bad">Alta</span></td></tr>
+                <tr><td>es manual o de contingencia</td><td><span class="st bad">Alta</span></td></tr>
+                <tr><td>tiene otra fecha que en tu libro</td><td><span class="st warn">Media</span></td></tr>
+                <tr><td>tiene crédito fiscal distinto al 13%</td><td><span class="st warn">Media</span></td></tr>
+                <tr><td>es de Bs 50.000 o más (revisar bancarización)</td><td><span class="st warn">Media</span></td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-        <div class="card">
+        <div>
           <h3>Y te entrega</h3>
-          <ul class="ticks">
-            <li><svg><use href="#ck"/></svg>Un Excel con las alertas primero: fila del libro, diferencia en Bs y qué hacer.</li>
-            <li><svg><use href="#ck"/></svg>El PDF de cada factura, nombrado por fecha, NIT y número (media página o rollo).</li>
-            <li><svg><use href="#ck"/></svg>Hojas aparte para energía y agua, combustible y pasajes.</li>
-            <li><svg><use href="#ck"/></svg>La lista de PDF que no se pudieron bajar y el motivo.</li>
-            <li><svg><use href="#ck"/></svg>Si cargas tus PDF originales, cuáles no figuran en el libro del mes.</li>
+          <ul class="files">
+            <li><svg class="fi" viewBox="0 0 40 46" aria-hidden="true"><path d="M4 2h22l10 10v30a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" fill="#107c41"/><path d="M26 2v8a2 2 0 0 0 2 2h8" fill="#0b5c30"/><text x="19" y="33" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="11" fill="#fff">XLSX</text></svg><span><b>Un Excel con las alertas primero:</b> fila del libro, diferencia en Bs y qué hacer.</span></li>
+            <li><svg class="fi" viewBox="0 0 40 46" aria-hidden="true"><path d="M4 2h22l10 10v30a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" fill="#c62828"/><path d="M26 2v8a2 2 0 0 0 2 2h8" fill="#8e1b1b"/><text x="19" y="33" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="11" fill="#fff">PDF</text></svg><span><b>El PDF de cada factura,</b> nombrado por fecha, NIT y número (media página o rollo).</span></li>
+            <li><svg class="fi" viewBox="0 0 40 46" aria-hidden="true"><path d="M4 2h22l10 10v30a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" fill="#107c41" opacity=".75"/><path d="M8 20h24M8 26h24M8 32h24M16 16v20M26 16v20" stroke="#fff" stroke-width="1.6" opacity=".9"/></svg><span><b>Hojas aparte</b> para energía y agua, combustible y pasajes.</span></li>
+            <li><svg class="fi" viewBox="0 0 40 46" aria-hidden="true"><path d="M4 2h22l10 10v30a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 24l16 0M12 30h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>La lista de PDF que no se pudieron bajar</b> y el motivo.</span></li>
+            <li><svg class="fi" viewBox="0 0 40 46" aria-hidden="true"><path d="M4 2h22l10 10v30a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="27" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m22.5 31.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>Si cargas tus PDF originales,</b> cuáles no figuran en el libro del mes.</span></li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="band tint" id="nosotros">
+  <section class="band paper" id="nosotros">
     <div class="wrap us">
       <div class="head">
         <h2>Quiénes somos</h2>
         <p>Sinergia Digital es una empresa de Santa Cruz de la Sierra que desarrolla software para contadores en Bolivia. Te ayudamos a instalarlo, activarlo y usarlo.</p>
       </div>
-      <div class="contact">
-        <a class="ct" href="https://wa.me/59171610578?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Analizador%20de%20Facturas%20SIAT" target="_blank" rel="noopener"><span class="ico" style="background:#25d366;color:#04301a"><svg><use href="#wa"/></svg></span><span class="txt"><span>WhatsApp</span><b>716 105 78</b></span></a>
-        <a class="ct" href="mailto:sinergiadigital.soporte@gmail.com"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="txt"><span>Correo</span><b>sinergiadigital.soporte@gmail.com</b></span></a>
-        <div class="ct"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="txt"><span>Horario</span><b>Lunes a viernes, 9:00 a 18:00</b></span></div>
-        <div class="ct"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></span><span class="txt"><span>Ciudad</span><b>Santa Cruz de la Sierra</b></span></div>
-      </div>
+      <dl class="contact">
+        <a class="crow" href="https://wa.me/59171610578?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Analizador%20de%20Facturas%20SIAT" target="_blank" rel="noopener"><span class="ico w" aria-hidden="true"><svg><use href="#wa"/></svg></span><dt>WhatsApp</dt><dd>716 105 78</dd></a>
+        <a class="crow" href="mailto:sinergiadigital.soporte@gmail.com"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><dt>Correo</dt><dd>sinergiadigital.soporte@gmail.com</dd></a>
+        <div><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><dt>Horario</dt><dd>Lunes a viernes, 9:00 a 18:00</dd></div>
+        <div><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></span><dt>Ciudad</dt><dd>Santa Cruz de la Sierra</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -435,11 +499,11 @@ footer .brand svg{width:30px;height:30px}
           <div class="amt"><small>Bs</small><strong>700</strong><span>/ año</span></div>
           <p class="per">Licencia válida por 1 año · Bs 350 por computadora</p>
           <ul class="ticks">
-            <li><svg><use href="#ck"/></svg>Para usar en 2 computadoras</li>
-            <li><svg><use href="#ck"/></svg>Descarga y análisis de facturas</li>
-            <li><svg><use href="#ck"/></svg>Soporte por WhatsApp y correo</li>
+            <li><svg aria-hidden="true"><use href="#ck"/></svg>Para usar en 2 computadoras</li>
+            <li><svg aria-hidden="true"><use href="#ck"/></svg>Descarga y análisis de facturas</li>
+            <li><svg aria-hidden="true"><use href="#ck"/></svg>Soporte por WhatsApp y correo</li>
           </ul>
-          <a class="btn solid" href="https://wa.me/59171610578?text=Hola%2C%20quiero%20la%20licencia%20anual%20de%202%20computadoras%20del%20Analizador%20de%20Facturas%20SIAT" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Quiero esta licencia</a>
+          <a class="btn solid" href="https://wa.me/59171610578?text=Hola%2C%20quiero%20la%20licencia%20anual%20de%202%20computadoras%20del%20Analizador%20de%20Facturas%20SIAT" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Quiero esta licencia</a>
         </div>
         <div class="price hi">
           <span class="flag">Mejor precio por computadora</span>
@@ -448,11 +512,11 @@ footer .brand svg{width:30px;height:30px}
           <div class="amt"><small>Bs</small><strong>1.200</strong><span>/ año</span></div>
           <p class="per">Licencia válida por 1 año · Bs 300 por computadora</p>
           <ul class="ticks">
-            <li><svg><use href="#ck"/></svg>Para usar en 4 computadoras</li>
-            <li><svg><use href="#ck"/></svg>Descarga y análisis de facturas</li>
-            <li><svg><use href="#ck"/></svg>Soporte por WhatsApp y correo</li>
+            <li><svg aria-hidden="true"><use href="#ck"/></svg>Para usar en 4 computadoras</li>
+            <li><svg aria-hidden="true"><use href="#ck"/></svg>Descarga y análisis de facturas</li>
+            <li><svg aria-hidden="true"><use href="#ck"/></svg>Soporte por WhatsApp y correo</li>
           </ul>
-          <a class="btn wa" href="https://wa.me/59171610578?text=Hola%2C%20quiero%20la%20licencia%20anual%20de%204%20computadoras%20del%20Analizador%20de%20Facturas%20SIAT" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Quiero esta licencia</a>
+          <a class="btn wa" href="https://wa.me/59171610578?text=Hola%2C%20quiero%20la%20licencia%20anual%20de%204%20computadoras%20del%20Analizador%20de%20Facturas%20SIAT" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Quiero esta licencia</a>
         </div>
       </div>
       <div class="offer">
@@ -460,13 +524,13 @@ footer .brand svg{width:30px;height:30px}
         <span>¿Más de 4 computadoras? Escríbenos y armamos un precio para tu oficina.</span>
       </div>
       <p class="fine">La licencia dura un año desde que la activas. Si cambias de computadora, la liberas desde el programa y la activas en otra.</p>
-      <div class="wrap demo in" id="prueba">
+      <div class="demo" id="prueba">
         <div>
           <h2>Pruébalo gratis antes de comprar</h2>
           <p>El modo de prueba verifica hasta 30 facturas de tu propio libro. El mismo instalador sirve después para activar tu licencia.</p>
         </div>
         <div class="side">
-          <a class="btn dl" href="https://github.com/edwardduar/sinergia-digital-descargas/releases/download/v0.9.7/Instalar_AnalizadorFacturasSIAT_0.9.7.exe" rel="noopener"><svg><use href="#dl"/></svg>Descargar para Windows</a>
+          <a class="btn dl" href="https://github.com/edwardduar/sinergia-digital-descargas/releases/download/v0.9.7/Instalar_AnalizadorFacturasSIAT_0.9.7.exe" rel="noopener"><svg aria-hidden="true"><use href="#dl"/></svg>Descargar para Windows</a>
           <small>Versión 0.9.7. Después de la compra no hay devoluciones, por eso te recomendamos probarlo primero.</small>
         </div>
       </div>
@@ -476,12 +540,12 @@ footer .brand svg{width:30px;height:30px}
 
 <footer>
   <div class="wrap">
-    <span class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="url(#lg)" stroke="rgba(255,255,255,.3)"/><text x="32" y="38" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="25" fill="#fff">SD</text><rect x="21" y="45" width="22" height="3" rx="1.5" fill="#00c8c0"/></svg>Sinergia Digital</span>
+    <span class="brand"><svg aria-hidden="true"><use href="#logo"/></svg>Sinergia Digital</span>
     <span>© 2026 Sinergia Digital · Analizador de Facturas SIAT, versión 0.9.7</span>
   </div>
 </footer>
 
-<a class="fab" href="https://wa.me/59171610578?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Analizador%20de%20Facturas%20SIAT" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al 716 105 78"><svg><use href="#wa"/></svg></a>
+<a class="fab" href="https://wa.me/59171610578?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Analizador%20de%20Facturas%20SIAT" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al 716 105 78"><svg aria-hidden="true"><use href="#wa"/></svg></a>
 
 <script>
 {
@@ -514,6 +578,62 @@ footer .brand svg{width:30px;height:30px}
     }
     box.replaceChildren(el);
   }
+}
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const nav = document.querySelector('.nav');
+
+  /* Problemas: se tachan una vez cuando entran en pantalla */
+  const pains = document.querySelector('.pains');
+  if (reduce.matches || !('IntersectionObserver' in window)) pains.classList.add('done');
+  else new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { pains.classList.add('done'); io.disconnect(); } }, { threshold: .7 }).observe(pains);
+
+  /* El momento: el libro se verifica mientras bajas por "Así de fácil" */
+  const pin = document.querySelector('.pin');
+  const stage = pin.querySelector('.stage');
+  const steps = [...pin.querySelectorAll('.steps li')];
+  const rows = [...pin.querySelectorAll('.lrow')];
+  const win = pin.querySelector('.win');
+  const cnt = pin.querySelector('.cnt');
+  const bar = pin.querySelector('.lbar');
+  const line = pin.querySelector('.steps');
+  const fmt = n => n >= 1000 ? Math.floor(n / 1000) + '.' + String(n % 1000).padStart(3, '0') : String(n);
+  const clamp = v => Math.min(1, Math.max(0, v));
+  const A = .28, B = .7; /* paso 2 entre A y B */
+
+  function render(p) {
+    const step = p < A ? 0 : p < B ? 1 : 2;
+    const q = clamp((p - A) / (B - A - .04));
+    pin.dataset.step = step;
+    steps.forEach((li, i) => { li.classList.toggle('on', i <= step); li.classList.toggle('cur', i === step); });
+    const k = step === 0 ? 0 : step === 2 ? rows.length : Math.floor(q * rows.length + .0001);
+    rows.forEach((r, i) => r.classList.toggle('on', i < k));
+    win.classList.toggle('sorted', step === 2);
+    const n = step === 0 ? 0 : Math.round(q * 1000);
+    cnt.textContent = fmt(n);
+    bar.style.setProperty('--f', step === 0 ? 0 : Math.max(.02, q));
+    line.style.setProperty('--p', clamp(p / .92));
+  }
+  let ticking = false;
+  function frame() {
+    ticking = false;
+    nav.classList.toggle('scrolled', scrollY > 8);
+    if (!pin.classList.contains('live')) return;
+    const top = parseFloat(getComputedStyle(stage).top) || 0;
+    const range = pin.offsetHeight - stage.offsetHeight;
+    render(clamp((top - pin.getBoundingClientRect().top) / range));
+  }
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  function setup() {
+    const live = !reduce.matches && innerHeight >= 560;
+    pin.classList.toggle('live', live);
+    if (!live) render(1);
+    frame();
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', setup);
+  reduce.addEventListener?.('change', setup);
+  setup();
 }
 </script>
 </body>
